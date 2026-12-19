@@ -10,6 +10,7 @@ const MIMARD = { secretary: 'Sir Mimard', phone: '09501382577' };
 const EYE = { secretary: 'Ms. Cherry / Ms. Lori Mae', phone: '09989526707' };
 
 // Optional: add photo: 'images/doctors/<file>.jpg' to a doctor to show their photo on the card.
+// Doctors without a photo show images/doctors/no-photo-doctor.jpg (a silhouette).
 const doctors = [
   { name: 'Dr. Nicolai Miguel Victorino', dept: 'Neurosurgery & Spine Surgery', days: [1, 2, 3], time: '1PM onwards', room: 'Clinic 1', secretary: 'Ms. Lovely', phone: '09208927641' },
   { name: 'Dr. Augelito Goco', dept: 'Orthopedic Surgery', days: [1, 2, 4, 5, 6], time: '9AM – 5PM', room: 'Wound Care Center', secretary: 'Ms. Sandy', phone: '09287697870' },
@@ -171,12 +172,12 @@ function renderDoctors() {
     const status = inToday
       ? '<span class="w-2 h-2 rounded-full bg-green-500"></span>In clinic today'
       : !d.days ? `<i class="fi-rr-clock leading-none flex" aria-hidden="true"></i>${d.time}` : '';
-    const photo = d.photo || 'images/doctors/no-profile.svg';
+    const photo = d.photo || 'images/doctors/no-photo-doctor.jpg';
     const roomValue = d.room === 'Wound Care Center' ? 'Wound Care' : d.room;
     const roomLabel = d.room === 'Wound Care Center' ? 'Center' : '3rd floor';
-    if (d.photo) return `
-    <article class="group relative min-h-[520px] overflow-hidden rounded-[28px] bg-brand-950 text-white shadow-lg shadow-brand-900/20 hover:shadow-2xl hover:-translate-y-1 transition duration-300 flex flex-col justify-end">
-      <img src="${d.photo}" alt="Photo of ${d.name}" class="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition duration-700" loading="lazy" />
+    return `
+    <article class="group relative min-h-[520px] overflow-hidden rounded-[28px] bg-[#050c1a] text-white shadow-lg shadow-brand-900/20 hover:shadow-2xl hover:-translate-y-1 transition duration-300 flex flex-col justify-end">
+      <img src="${photo}" alt="${d.photo ? 'Photo of ' + d.name : ''}" class="absolute ${d.photo ? 'inset-0 h-full object-cover object-top' : 'inset-x-0 top-0 h-auto [mask-image:linear-gradient(to_bottom,#000_65%,transparent)]'} w-full group-hover:scale-105 origin-top transition duration-700" loading="lazy" />
       <div class="absolute inset-x-0 bottom-0 h-[68%] bg-gradient-to-t from-brand-950 via-brand-950/80 to-transparent" aria-hidden="true"></div>
       ${status ? `<span class="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold ${inToday ? 'text-green-700' : 'text-brand-900'} shadow">${status}</span>` : ''}
       <div class="relative p-4 sm:p-5">
@@ -194,30 +195,6 @@ function renderDoctors() {
           </button>
           <a href="${telHref(d.phone)}" class="grid place-items-center w-16 rounded-xl border-2 border-white/80 hover:bg-white hover:text-brand-950 transition" aria-label="Call ${d.secretary}, ${d.name}'s secretary, at ${fmtPhone(d.phone)}" title="Call ${fmtPhone(d.phone)}">
             <i class="fi-rr-phone-call text-lg leading-none flex" aria-hidden="true"></i>
-          </a>
-        </div>
-      </div>
-    </article>`;
-    return `
-    <article class="group overflow-hidden rounded-[28px] bg-white text-ink ring-1 ring-slate-200 shadow-lg shadow-brand-900/5 hover:shadow-2xl hover:-translate-y-1 transition duration-300 flex flex-col">
-      <div class="relative aspect-[5/4] overflow-hidden bg-[#f1f3f6]">
-        <img src="${photo}" alt="${d.photo ? 'Photo of ' + d.name : ''}" class="absolute inset-0 w-full h-full object-cover ${d.photo ? 'object-top group-hover:scale-105 transition duration-500' : 'object-[50%_30%]'}" loading="lazy" />
-        ${status ? `<span class="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-brand-900 shadow">${status}</span>` : ''}
-      </div>
-      <div class="flex-1 flex flex-col p-5">
-        <h3 class="text-lg font-semibold leading-snug text-brand-950">${d.name}<i class="fi-rr-badge-check ml-1.5 inline-block align-[-3px] text-brand-500 leading-none" title="Luna Goco doctor" aria-hidden="true"></i></h3>
-        <p class="mt-1 text-sm text-slate-600 leading-relaxed">${d.dept}. Secretary: ${d.secretary}.</p>
-        <dl class="mt-4 grid grid-cols-3 gap-2 text-[13px]">
-          <div><dt class="sr-only">Clinic days</dt><dd class="font-semibold leading-tight text-brand-950">${d.days ? dayRange(d.days) : 'On call'}</dd><dd class="text-[11px] text-slate-500 mt-0.5">Clinic days</dd></div>
-          <div><dt class="sr-only">Clinic hours</dt><dd class="font-semibold leading-tight text-brand-950">${d.days ? d.time : '—'}</dd><dd class="text-[11px] text-slate-500 mt-0.5">Clinic hours</dd></div>
-          <div><dt class="sr-only">Room</dt><dd class="font-semibold leading-tight text-brand-950">${d.room === 'Wound Care Center' ? 'Wound Care' : d.room}</dd><dd class="text-[11px] text-slate-500 mt-0.5">${d.room === 'Wound Care Center' ? 'Center' : '3rd floor'}</dd></div>
-        </dl>
-        <div class="mt-auto pt-5 flex gap-2">
-          <button type="button" data-book="${i}" class="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-brand-950 py-3 text-sm font-semibold text-white hover:bg-brand-700 transition">
-            <i class="fi-rr-calendar leading-none flex" aria-hidden="true"></i>Book a visit
-          </button>
-          <a href="${telHref(d.phone)}" class="grid place-items-center w-12 rounded-2xl bg-brand-950 text-white hover:bg-crimson-600 transition" aria-label="Call ${d.secretary}, ${d.name}'s secretary, at ${fmtPhone(d.phone)}" title="Call ${fmtPhone(d.phone)}">
-            <i class="fi-rr-phone-call leading-none flex" aria-hidden="true"></i>
           </a>
         </div>
       </div>
