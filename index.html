@@ -84,8 +84,11 @@
   <main id="main">
     <!-- Hero -->
     <section id="home" class="relative min-h-[92vh] flex flex-col text-white overflow-hidden">
-      <img src="images/building-day.jpg" alt="" class="absolute inset-0 w-full h-full object-cover scale-105" width="586" height="341" />
-      <div class="absolute inset-0 bg-gradient-to-r from-brand-950/95 via-brand-900/75 to-brand-900/30"></div>
+      <video id="heroVideo" class="absolute inset-0 w-full h-full object-cover" autoplay muted loop playsinline preload="auto"
+             poster="images/anniversary-hero-poster.jpg" aria-hidden="true">
+        <source src="videos/anniversary-hero.mp4" type="video/mp4" />
+      </video>
+      <div class="absolute inset-0 bg-gradient-to-r from-brand-950/90 via-brand-900/65 to-brand-900/20"></div>
       <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-brand-950/90 to-transparent"></div>
 
       <div class="relative flex-1 flex items-center">
@@ -106,6 +109,14 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- Video caption + pause control -->
+      <div class="relative max-w-7xl w-full mx-auto px-4 sm:px-6 pb-5 flex items-center justify-end gap-3 text-xs text-white/70">
+        <span class="hidden sm:inline">Highlights from our 17th Founding Anniversary</span>
+        <button id="videoToggle" type="button" class="grid place-items-center w-9 h-9 border border-white/40 text-white hover:bg-white hover:text-brand-900 transition" aria-label="Pause background video">
+          <i class="fi-rr-pause leading-none flex" aria-hidden="true"></i>
+        </button>
       </div>
 
       <!-- Quick links -->
@@ -140,7 +151,7 @@
           Continuing the legacy of <em>Dr. Lorman Goco</em>, caring for families in Calapan City and across Oriental Mindoro.
         </h2>
         <p class="mt-8 text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed">
-          Our specialists, nurses and staff work side by side in one building, from the Emergency Room on the ground floor to the doctors' clinics on the 3rd floor.
+          Seventeen years since our founding, our specialists, nurses and staff work side by side in one building, from the Emergency Room on the ground floor to the doctors' clinics on the 3rd floor.
         </p>
         <a href="#doctors" class="mt-10 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.12em] text-brand-700 border-b-2 border-crimson-500 pb-1 hover:text-crimson-600">Meet our doctors <i class="fi-rr-arrow-small-right leading-none flex" aria-hidden="true"></i></a>
       </div>

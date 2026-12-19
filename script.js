@@ -392,4 +392,19 @@ const counterObserver = new IntersectionObserver(entries => {
 }, { threshold: 0.5 });
 document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
 
+// =====================================================================
+// Hero background video: pause button, and no autoplay for reduced motion
+// =====================================================================
+const heroVideo = $('#heroVideo'), videoToggle = $('#videoToggle');
+function setVideoButton() {
+  const paused = heroVideo.paused;
+  videoToggle.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
+  videoToggle.innerHTML = `<i class="fi-rr-${paused ? 'play' : 'pause'} leading-none flex" aria-hidden="true"></i>`;
+}
+videoToggle.addEventListener('click', () => { heroVideo.paused ? heroVideo.play() : heroVideo.pause(); });
+heroVideo.addEventListener('play', setVideoButton);
+heroVideo.addEventListener('pause', setVideoButton);
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { heroVideo.removeAttribute('autoplay'); heroVideo.pause(); }
+setVideoButton();
+
 $('#year').textContent = new Date().getFullYear();
