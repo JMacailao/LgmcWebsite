@@ -69,18 +69,18 @@ const directory = [
 ];
 
 const services = [
-  { name: 'Emergency Room', icon: '🚑', desc: 'Open 24 hours for urgent and emergency care.', phone: '09190979153', urgent: true },
-  { name: 'Cardiovascular Unit', icon: '❤️', desc: 'Heart tests and care for heart conditions.', phone: '09190079056' },
-  { name: 'Hemodialysis', icon: '🩸', desc: 'Dialysis sessions for patients with kidney disease.', phone: '09399838414' },
-  { name: 'Pathology / Laboratory', icon: '🧪', desc: 'Blood tests, lab work and histopathology.', phone: '09190979152' },
-  { name: 'Radiology', icon: '🩻', desc: 'X-ray and other imaging tests.', phone: '09190979154' },
-  { name: 'Ophthalmology', icon: '👁️', desc: 'Eye check-ups and eye surgery, with a trained ophthalmic OR nursing team.', phone: '09989526707' },
-  { name: "Health and Women's Center", icon: '🤰', desc: "Women's health care, working with our OB-GYN doctors.", phone: '09190979153' },
-  { name: 'Rehabilitation / Physical Therapy', icon: '🦵', desc: 'Therapy to help you recover movement and strength.', phone: '09088901934' },
-  { name: 'Dental Clinic', icon: '🦷', desc: 'Dental check-ups and treatment.', phone: '09498828053' },
-  { name: 'Sleep Center & EEG', icon: '🧠', desc: 'Sleep studies and brain-wave (EEG) tests.', phone: '09985355613' },
-  { name: 'Smile Train Clinic', icon: '😊', desc: 'Care for cleft lip and palate.', phone: '09688622151' },
-  { name: 'Pharmacy', icon: '💊', desc: 'In-house pharmacy for your prescriptions.', phone: '09190979160' }
+  { name: 'Emergency Room', icon: 'ambulance', desc: 'Open 24 hours for urgent and emergency care.', phone: '09190979153', urgent: true },
+  { name: 'Cardiovascular Unit', icon: 'heart-rate', desc: 'Heart tests and care for heart conditions.', phone: '09190079056' },
+  { name: 'Hemodialysis', icon: 'kidneys', desc: 'Dialysis sessions for patients with kidney disease.', phone: '09399838414' },
+  { name: 'Pathology / Laboratory', icon: 'microscope', desc: 'Blood tests, lab work and histopathology.', phone: '09190979152' },
+  { name: 'Radiology', icon: 'x-ray', desc: 'X-ray and other imaging tests.', phone: '09190979154' },
+  { name: 'Ophthalmology', icon: 'eye', desc: 'Eye check-ups and eye surgery, with a trained ophthalmic OR nursing team.', phone: '09989526707' },
+  { name: "Health and Women's Center", icon: 'woman-head', desc: "Women's health care, working with our OB-GYN doctors.", phone: '09190979153' },
+  { name: 'Rehabilitation / Physical Therapy', icon: 'wheelchair', desc: 'Therapy to help you recover movement and strength.', phone: '09088901934' },
+  { name: 'Dental Clinic', icon: 'tooth', desc: 'Dental check-ups and treatment.', phone: '09498828053' },
+  { name: 'Sleep Center & EEG', icon: 'brain', desc: 'Sleep studies and brain-wave (EEG) tests.', phone: '09985355613' },
+  { name: 'Smile Train Clinic', icon: 'smile', desc: 'Care for cleft lip and palate.', phone: '09688622151' },
+  { name: 'Pharmacy', icon: 'capsules', desc: 'In-house pharmacy for your prescriptions.', phone: '09190979160' }
 ];
 
 const hmos = [
@@ -127,10 +127,10 @@ document.querySelectorAll('[data-count]').forEach(el => {
 // =====================================================================
 $('#servicesGrid').innerHTML = services.map(s => `
   <article class="reveal rounded-2xl bg-white p-6 border ${s.urgent ? 'border-red-200' : 'border-slate-200'} hover:shadow-lg transition flex flex-col">
-    <div class="grid place-items-center w-12 h-12 rounded-xl ${s.urgent ? 'bg-red-50' : 'bg-brand-50'} text-2xl" aria-hidden="true">${s.icon}</div>
+    <div class="grid place-items-center w-12 h-12 rounded-xl ${s.urgent ? 'bg-red-50' : 'bg-brand-50'} text-2xl ${s.urgent ? 'text-red-600' : 'text-brand-600'}" aria-hidden="true"><i class="fi-rr-${s.icon} leading-none flex"></i></div>
     <h3 class="mt-4 font-semibold">${s.name}</h3>
     <p class="mt-2 text-sm text-slate-600 flex-1">${s.desc}</p>
-    <p class="mt-4 text-sm font-medium">📞 ${phoneLink(s.phone, s.urgent ? 'text-red-600 hover:underline' : undefined)}</p>
+    <p class="mt-4 text-sm font-medium flex items-center gap-2"><i class="fi-rr-phone-call text-slate-400 leading-none flex" aria-hidden="true"></i>${phoneLink(s.phone, s.urgent ? 'text-red-600 hover:underline' : undefined)}</p>
   </article>`).join('');
 
 // =====================================================================
@@ -277,7 +277,7 @@ form.addEventListener('submit', e => {
   $('#modalMsg').value = msg;
   $('#modalSms').href = `sms:${d.phone}?&body=${encodeURIComponent(msg)}`;
   $('#modalCall').href = telHref(d.phone);
-  $('#modalCopy').textContent = 'Copy text';
+  $('#modalCopy').innerHTML = '<i class="fi-rr-copy leading-none flex" aria-hidden="true"></i>Copy text';
   openModal();
 });
 
@@ -305,7 +305,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal()
 $('#modalCopy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText($('#modalMsg').value); }
   catch { $('#modalMsg').select(); document.execCommand('copy'); }
-  $('#modalCopy').textContent = 'Copied ✓';
+  $('#modalCopy').innerHTML = '<i class="fi-rr-check leading-none" aria-hidden="true"></i> Copied';
 });
 
 // =====================================================================
