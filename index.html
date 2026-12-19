@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LGMC Hospital | Care that puts you first</title>
+  <meta name="description" content="LGMC Hospital: 24/7 emergency care, specialist departments, and online appointment booking." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { 50: '#eefbf8', 100: '#d5f4ec', 500: '#14a38b', 600: '#0d8673', 700: '#0c6b5d', 900: '#0b3b35' },
+            ink: '#0f1f1c'
+          },
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-white text-ink font-sans antialiased">
+
+  <!-- Emergency bar -->
+  <div class="bg-red-600 text-white text-sm">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+      <p><span class="font-semibold">Emergency?</span> Our ER is open 24 hours a day, 7 days a week.</p>
+      <a href="tel:+10000000000" class="font-semibold underline underline-offset-2 hover:no-underline">Call (000) 000-0000</a>
+    </div>
+  </div>
+
+  <!-- Header / Nav -->
+  <header id="header" class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200 transition-shadow">
+    <nav class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-2 font-bold text-lg">
+        <span class="grid place-items-center w-9 h-9 rounded-lg bg-brand-600 text-white">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg>
+        </span>
+        LGMC Hospital
+      </a>
+      <ul class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <li><a href="#services" class="nav-link hover:text-brand-600">Services</a></li>
+        <li><a href="#doctors" class="nav-link hover:text-brand-600">Doctors</a></li>
+        <li><a href="#about" class="nav-link hover:text-brand-600">About</a></li>
+        <li><a href="#contact" class="nav-link hover:text-brand-600">Contact</a></li>
+      </ul>
+      <a href="#appointment" class="hidden md:inline-flex items-center rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 transition">Book appointment</a>
+      <button id="menuBtn" class="md:hidden p-2 rounded-lg hover:bg-slate-100" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </nav>
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white">
+      <ul class="px-4 py-3 space-y-1 font-medium">
+        <li><a href="#services" class="block py-2">Services</a></li>
+        <li><a href="#doctors" class="block py-2">Doctors</a></li>
+        <li><a href="#about" class="block py-2">About</a></li>
+        <li><a href="#contact" class="block py-2">Contact</a></li>
+        <li><a href="#appointment" class="block mt-2 text-center rounded-lg bg-brand-600 py-2 text-white">Book appointment</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-br from-brand-50 via-white to-sky-50">
+      <div class="max-w-7xl mx-auto px-4 py-20 lg:py-28 grid lg:grid-cols-2 gap-12 items-center">
+        <div class="reveal">
+          <span class="inline-flex items-center gap-2 rounded-full bg-brand-100 px-3 py-1 text-xs font-semibold text-brand-700">
+            <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span> Accepting new patients
+          </span>
+          <h1 class="mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05]">
+            Care that puts <span class="text-brand-600">you</span> first.
+          </h1>
+          <p class="mt-5 text-lg text-slate-600 max-w-xl">
+            Specialists across 20+ departments, an emergency room that never closes, and appointments you can book in under a minute.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#appointment" class="rounded-lg bg-brand-600 px-6 py-3 font-semibold text-white shadow-lg shadow-brand-600/20 hover:bg-brand-700 transition">Book an appointment</a>
+            <a href="#doctors" class="rounded-lg border border-slate-300 bg-white px-6 py-3 font-semibold hover:border-brand-500 hover:text-brand-700 transition">Find a doctor</a>
+          </div>
+        </div>
+
+        <!-- Hero card -->
+        <div class="reveal relative">
+          <div class="rounded-3xl bg-white shadow-2xl shadow-slate-200 border border-slate-100 p-6 sm:p-8">
+            <div class="flex items-center justify-between">
+              <h2 class="font-semibold">Today at LGMC</h2>
+              <span id="liveClock" class="text-sm text-slate-500 tabular-nums"></span>
+            </div>
+            <dl class="mt-6 grid grid-cols-2 gap-4">
+              <div class="rounded-2xl bg-brand-50 p-4">
+                <dt class="text-xs text-slate-500">ER wait time</dt>
+                <dd class="mt-1 text-2xl font-bold text-brand-700"><span id="erWait">12</span> min</dd>
+              </div>
+              <div class="rounded-2xl bg-sky-50 p-4">
+                <dt class="text-xs text-slate-500">Doctors on duty</dt>
+                <dd class="mt-1 text-2xl font-bold text-sky-700">48</dd>
+              </div>
+              <div class="rounded-2xl bg-amber-50 p-4">
+                <dt class="text-xs text-slate-500">Open beds</dt>
+                <dd class="mt-1 text-2xl font-bold text-amber-700">36</dd>
+              </div>
+              <div class="rounded-2xl bg-rose-50 p-4">
+                <dt class="text-xs text-slate-500">Visiting hours</dt>
+                <dd class="mt-1 text-2xl font-bold text-rose-700">8a–8p</dd>
+              </div>
+            </dl>
+            <p class="mt-4 text-xs text-slate-400">Figures shown are sample data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="border-y border-slate-200 bg-white">
+      <div class="max-w-7xl mx-auto px-4 py-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div><p class="text-3xl md:text-4xl font-extrabold text-brand-600"><span class="counter" data-target="35">0</span>+</p><p class="mt-1 text-sm text-slate-500">Years of service</p></div>
+        <div><p class="text-3xl md:text-4xl font-extrabold text-brand-600"><span class="counter" data-target="120">0</span>+</p><p class="mt-1 text-sm text-slate-500">Specialist doctors</p></div>
+        <div><p class="text-3xl md:text-4xl font-extrabold text-brand-600"><span class="counter" data-target="250">0</span></p><p class="mt-1 text-sm text-slate-500">Patient beds</p></div>
+        <div><p class="text-3xl md:text-4xl font-extrabold text-brand-600"><span class="counter" data-target="50">0</span>k+</p><p class="mt-1 text-sm text-slate-500">Patients a year</p></div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-20 lg:py-28 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="max-w-2xl reveal">
+          <p class="text-sm font-semibold uppercase tracking-wider text-brand-600">Our services</p>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">Every kind of care, under one roof</h2>
+          <p class="mt-4 text-slate-600">From routine checkups to complex surgery, our departments work together so you never have to start over.</p>
+        </div>
+        <div id="servicesGrid" class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Doctors -->
+    <section id="doctors" class="py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 reveal">
+          <div class="max-w-2xl">
+            <p class="text-sm font-semibold uppercase tracking-wider text-brand-600">Our doctors</p>
+            <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">Meet the specialists</h2>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <label class="sr-only" for="doctorSearch">Search doctors</label>
+            <input id="doctorSearch" type="search" placeholder="Search by name…" class="w-full sm:w-56 rounded-lg border border-slate-300 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          </div>
+        </div>
+        <div id="deptFilters" class="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Filter by department"></div>
+        <div id="doctorGrid" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        <p id="noDoctors" class="hidden mt-8 text-center text-slate-500">No doctors match your search.</p>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-20 lg:py-28 bg-brand-900 text-white">
+      <div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center">
+        <div class="reveal">
+          <p class="text-sm font-semibold uppercase tracking-wider text-brand-100/80">About LGMC</p>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">A community hospital with specialist depth</h2>
+          <p class="mt-5 text-brand-100/90 leading-relaxed">
+            We started as a small clinic and grew alongside the community we serve. Today our teams treat everything from a sprained ankle to cardiac emergencies, and every patient gets a named care coordinator from admission to discharge.
+          </p>
+          <ul class="mt-8 space-y-4">
+            <li class="flex gap-3"><span class="mt-1 grid place-items-center w-6 h-6 shrink-0 rounded-full bg-brand-500">✓</span><span>Accredited for patient safety and quality of care</span></li>
+            <li class="flex gap-3"><span class="mt-1 grid place-items-center w-6 h-6 shrink-0 rounded-full bg-brand-500">✓</span><span>Digital records shared securely across every department</span></li>
+            <li class="flex gap-3"><span class="mt-1 grid place-items-center w-6 h-6 shrink-0 rounded-full bg-brand-500">✓</span><span>Most major insurance plans accepted</span></li>
+          </ul>
+        </div>
+        <!-- Testimonials -->
+        <div class="reveal rounded-3xl bg-white/5 border border-white/10 p-8">
+          <div id="testimonial" class="min-h-[160px] transition-opacity duration-300">
+            <p id="tQuote" class="text-xl leading-relaxed"></p>
+            <p id="tAuthor" class="mt-6 font-semibold"></p>
+            <p id="tMeta" class="text-sm text-brand-100/70"></p>
+          </div>
+          <div class="mt-6 flex items-center justify-between">
+            <div id="tDots" class="flex gap-2"></div>
+            <div class="flex gap-2">
+              <button id="tPrev" class="w-10 h-10 rounded-full border border-white/20 hover:bg-white/10" aria-label="Previous testimonial">‹</button>
+              <button id="tNext" class="w-10 h-10 rounded-full border border-white/20 hover:bg-white/10" aria-label="Next testimonial">›</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Appointment -->
+    <section id="appointment" class="py-20 lg:py-28 bg-gradient-to-br from-sky-50 to-brand-50">
+      <div class="max-w-3xl mx-auto px-4">
+        <div class="text-center reveal">
+          <p class="text-sm font-semibold uppercase tracking-wider text-brand-600">Appointments</p>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">Book a visit</h2>
+          <p class="mt-4 text-slate-600">Pick a department and a time. We'll confirm by phone within one business day.</p>
+        </div>
+        <form id="apptForm" class="reveal mt-10 rounded-3xl bg-white p-6 sm:p-10 shadow-xl shadow-slate-200 grid sm:grid-cols-2 gap-5" novalidate>
+          <div class="sm:col-span-2">
+            <label for="name" class="block text-sm font-medium">Full name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required class="field mt-1" />
+            <p class="error" data-for="name">Please enter your name.</p>
+          </div>
+          <div>
+            <label for="phone" class="block text-sm font-medium">Phone</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required class="field mt-1" />
+            <p class="error" data-for="phone">Enter a valid phone number.</p>
+          </div>
+          <div>
+            <label for="email" class="block text-sm font-medium">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required class="field mt-1" />
+            <p class="error" data-for="email">Enter a valid email address.</p>
+          </div>
+          <div>
+            <label for="department" class="block text-sm font-medium">Department</label>
+            <select id="department" name="department" required class="field mt-1"><option value="">Select…</option></select>
+            <p class="error" data-for="department">Choose a department.</p>
+          </div>
+          <div>
+            <label for="doctor" class="block text-sm font-medium">Doctor <span class="text-slate-400">(optional)</span></label>
+            <select id="doctor" name="doctor" class="field mt-1"><option value="">Any available</option></select>
+          </div>
+          <div>
+            <label for="date" class="block text-sm font-medium">Preferred date</label>
+            <input id="date" name="date" type="date" required class="field mt-1" />
+            <p class="error" data-for="date">Pick a weekday from tomorrow on.</p>
+          </div>
+          <div>
+            <label for="time" class="block text-sm font-medium">Preferred time</label>
+            <select id="time" name="time" required class="field mt-1">
+              <option value="">Select…</option>
+              <option>09:00</option><option>10:00</option><option>11:00</option>
+              <option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option>
+            </select>
+            <p class="error" data-for="time">Choose a time.</p>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="notes" class="block text-sm font-medium">Reason for visit <span class="text-slate-400">(optional)</span></label>
+            <textarea id="notes" name="notes" rows="3" class="field mt-1"></textarea>
+          </div>
+          <div class="sm:col-span-2">
+            <button type="submit" class="w-full rounded-lg bg-brand-600 py-3 font-semibold text-white hover:bg-brand-700 transition">Request appointment</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-20 lg:py-28">
+      <div class="max-w-3xl mx-auto px-4">
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-center reveal">Common questions</h2>
+        <div id="faq" class="mt-10 divide-y divide-slate-200 border-y border-slate-200"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20 lg:py-28 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-3 gap-6">
+        <div class="reveal rounded-2xl bg-white p-6 border border-slate-200">
+          <h3 class="font-semibold">Visit us</h3>
+          <p class="mt-2 text-slate-600">123 Health Avenue<br />Your City, ST 00000</p>
+        </div>
+        <div class="reveal rounded-2xl bg-white p-6 border border-slate-200">
+          <h3 class="font-semibold">Call us</h3>
+          <p class="mt-2 text-slate-600">Main: <a href="tel:+10000000000" class="text-brand-700 hover:underline">(000) 000-0000</a><br />Appointments: <a href="tel:+10000000001" class="text-brand-700 hover:underline">(000) 000-0001</a></p>
+        </div>
+        <div class="reveal rounded-2xl bg-white p-6 border border-slate-200">
+          <h3 class="font-semibold">Opening hours</h3>
+          <p class="mt-2 text-slate-600">Emergency: 24/7<br />Clinics: Mon–Fri, 8:00–18:00<br />Sat: 9:00–13:00</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-ink text-slate-400 text-sm">
+    <div class="max-w-7xl mx-auto px-4 py-10 flex flex-col md:flex-row gap-4 items-center justify-between">
+      <p>© <span id="year"></span> LGMC Hospital. All rights reserved.</p>
+      <ul class="flex gap-6">
+        <li><a href="#services" class="hover:text-white">Services</a></li>
+        <li><a href="#doctors" class="hover:text-white">Doctors</a></li>
+        <li><a href="#appointment" class="hover:text-white">Appointments</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Toast / modal -->
+  <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="w-full max-w-md rounded-2xl bg-white p-8 text-center">
+      <div class="mx-auto grid place-items-center w-14 h-14 rounded-full bg-brand-100 text-brand-700 text-2xl">✓</div>
+      <h3 id="modalTitle" class="mt-4 text-xl font-bold">Request received</h3>
+      <p id="modalBody" class="mt-2 text-slate-600"></p>
+      <button id="modalClose" class="mt-6 rounded-lg bg-brand-600 px-6 py-2 font-semibold text-white hover:bg-brand-700">Done</button>
+    </div>
+  </div>
+
+  <button id="toTop" class="fixed bottom-6 right-6 z-30 hidden w-11 h-11 rounded-full bg-brand-600 text-white shadow-lg hover:bg-brand-700" aria-label="Back to top">↑</button>
+
+  <style type="text/tailwindcss">
+    .field { @apply w-full rounded-lg border border-slate-300 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500; }
+    .field.invalid { @apply border-red-500 ring-1 ring-red-500; }
+    .error { @apply hidden mt-1 text-xs text-red-600; }
+    .error.show { @apply block; }
+    .reveal { @apply opacity-0 translate-y-6 transition duration-700 ease-out; }
+    .reveal.in { @apply opacity-100 translate-y-0; }
+    @media (prefers-reduced-motion: reduce) { .reveal { @apply opacity-100 translate-y-0 transition-none; } }
+  </style>
+  <script src="script.js"></script>
+</body>
+</html>
