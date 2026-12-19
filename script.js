@@ -1,158 +1,316 @@
-// ---------- Data ----------
-const departments = [
-  { id: 'cardiology', name: 'Cardiology', icon: '❤️', desc: 'Heart checks, ECG, stress tests and cardiac surgery.' },
-  { id: 'pediatrics', name: 'Pediatrics', icon: '🧸', desc: 'Care for newborns, children and teens, with a child-friendly ward.' },
-  { id: 'orthopedics', name: 'Orthopedics', icon: '🦴', desc: 'Bones, joints and sports injuries, from casts to joint replacement.' },
-  { id: 'neurology', name: 'Neurology', icon: '🧠', desc: 'Diagnosis and treatment for the brain, spine and nervous system.' },
-  { id: 'obgyn', name: 'Obstetrics & Gynecology', icon: '🤰', desc: 'Prenatal care, delivery suites and women\'s health.' },
-  { id: 'ophthalmology', name: 'Ophthalmology', icon: '👁️', desc: 'Eye exams and eye surgery, with a specially trained operating room nursing team.' },
-  { id: 'emergency', name: 'Emergency', icon: '🚑', desc: '24/7 emergency room with trauma and critical care teams.' }
-];
+// =====================================================================
+// Data: taken from the hospital's Doctors Schedule, Directory and
+// Accredited HMO posters. Update these lists when schedules change.
+// days: 0 = Sunday … 6 = Saturday. null = on call / by schedule.
+// =====================================================================
+const AIKO = { secretary: 'Ms. Aiko', phone: '09478970588' };   // OPD Clinic 4
+const MIA = { secretary: 'Ms. Mia', phone: '09681315769' };     // OPD Clinic 5
+const AIREEN = { secretary: 'Ms. Aireen', phone: '09911342924' };
+const MIMARD = { secretary: 'Sir Mimard', phone: '09501382577' };
+const EYE = { secretary: 'Ms. Cherry / Ms. Lori Mae', phone: '09989526707' };
 
 const doctors = [
-  { name: 'Dr. Maria Santos', dept: 'cardiology', role: 'Head of Cardiology', years: 18 },
-  { name: 'Dr. James Okafor', dept: 'cardiology', role: 'Interventional Cardiologist', years: 11 },
-  { name: 'Dr. Aiko Tanaka', dept: 'pediatrics', role: 'Pediatrician', years: 9 },
-  { name: 'Dr. Daniel Reyes', dept: 'pediatrics', role: 'Neonatologist', years: 14 },
-  { name: 'Dr. Priya Nair', dept: 'orthopedics', role: 'Orthopedic Surgeon', years: 12 },
-  { name: 'Dr. Lukas Weber', dept: 'neurology', role: 'Neurologist', years: 16 },
-  { name: 'Dr. Grace Villanueva', dept: 'obgyn', role: 'Obstetrician', years: 10 },
-  { name: 'Dr. Samuel Cruz', dept: 'emergency', role: 'Emergency Physician', years: 8 }
+  { name: 'Dr. Nicolai Miguel Victorino', dept: 'Neurosurgery & Spine Surgery', days: [1, 2, 3], time: '1PM onwards', room: 'Clinic 1', secretary: 'Ms. Lovely', phone: '09208927641' },
+  { name: 'Dr. Augelito Goco', dept: 'Orthopedic Surgery', days: [1, 2, 4, 5, 6], time: '9AM – 5PM', room: 'Wound Care Center', secretary: 'Ms. Sandy', phone: '09287697870' },
+  { name: 'Dr. Aimee Ng Tsai-Chua', dept: 'Ophthalmology', days: [4], time: '10:30AM – 1PM', room: 'Clinic 2', ...EYE },
+  { name: 'Dr. Liza Goco-Santos', dept: 'Optometry', days: null, time: 'On call', room: 'Clinic 2', ...EYE },
+  { name: 'Dr. Ma. Estrella Goco-Marasigan', dept: 'Internal Medicine – Nephrology', days: [2, 4], time: '10AM – 1PM', room: 'Clinic 3', secretary: 'Ms. Abby / Ms. Jacq', phone: '09295714209' },
+  { name: 'Dr. Ann Lorainne Basilan-Butiong', dept: 'Internal Medicine – Nephrology', days: [2], time: '12NN – 2PM', room: 'Clinic 5', ...AIKO },
+  { name: 'Dr. Mercedita Madla-Ramos', dept: 'Internal Medicine – Cardiology', days: null, time: 'On call', room: 'Clinic 4', ...AIKO },
+  { name: 'Dr. Kathleen Corpuz-Mendoza', dept: 'Internal Medicine – Cardiology', days: [1, 4], time: '10AM – 12NN', room: 'Clinic 4', ...AIKO },
+  { name: 'Dr. Alfonso Barrientos, Jr.', dept: 'Internal Medicine – Pulmonology', days: [4, 5, 6], time: '8AM – 9AM', room: 'Clinic 4', ...AIKO },
+  { name: 'Dr. Carla Barbon', dept: 'Internal Medicine – Pulmonology', days: [1, 3, 5, 6], time: '12NN – 2PM', room: 'Clinic 4', ...AIKO },
+  { name: 'Dr. Uzziel De Mesa', dept: 'Internal Medicine – Endocrinology', days: [1, 3, 5, 6], time: '11AM – 12NN', room: 'Clinic 7', ...MIMARD },
+  { name: 'Dr. Nesciree F. Cabagyo-Panagsagan', dept: 'Internal Medicine – Endocrinology', days: [2, 3, 5], time: '10AM – 12NN', room: 'Clinic 4', ...AIKO },
+  { name: 'Dr. Glenda Marquez', dept: 'Internal Medicine – Gastroenterology', days: [1, 2, 3, 6], time: '11AM – 3PM', room: 'Clinic 6', ...AIREEN },
+  { name: 'Dr. Fleurdeliz Siatan', dept: 'Internal Medicine – Gastroenterology', days: [1, 3, 5], time: '10AM – 12NN', room: 'Clinic 4', ...AIKO },
+  { name: 'Dr. Christopher Gonzales', dept: 'Internal Medicine – Gastroenterology', days: null, time: 'On call', room: 'Clinic 4', ...AIKO },
+  { name: 'Dr. Austin James Sy', dept: 'ENT', days: [1, 2, 3, 4, 5, 6], time: '2PM – 4PM', room: 'Clinic 4', ...AIKO },
+  { name: 'Dr. Miggo Mejico', dept: 'ENT', days: [4, 6], time: '1PM – 5PM', room: 'Clinic 5', ...MIA },
+  { name: 'Dr. Ambrosio Jumangit', dept: 'Lifestyle Medicine', days: [5], time: '9AM – 12NN', room: 'Clinic 4', ...AIKO },
+  { name: 'Dr. Rolando Marquez', dept: 'Pediatrics', days: [1, 2, 3, 5, 6], time: '1PM – 3PM', room: 'Clinic 6', ...AIREEN },
+  { name: 'Dr. Joy Salvador', dept: 'Pediatrics', days: [2], time: '9AM – 12NN', room: 'Clinic 4', ...AIKO },
+  { name: 'Dr. Danika Natanauan', dept: 'Pediatrics', days: [4], time: '1PM – 4PM', room: 'Clinic 4', ...AIKO },
+  { name: 'Dr. Cherry Santiago', dept: 'Pediatrics', days: [1], time: '8AM – 10AM', room: 'Clinic 4', ...AIKO },
+  { name: 'Dr. Elvira Javier', dept: 'Skin Specialist', days: null, time: 'On call', room: 'Clinic 7', ...MIMARD },
+  { name: 'Dr. Arrene Mae Mejia-Balmes', dept: 'Obstetrics & Gynecology', days: [3], time: '9AM – 12NN', room: 'Clinic 5', ...MIA },
+  { name: 'Dr. Raquel Adolfo', dept: 'Obstetrics & Gynecology', days: null, time: 'On call', room: 'Clinic 5', ...MIA },
+  { name: 'Dr. Roland Cabral', dept: 'Surgery', days: [2, 4], time: '1PM', room: 'Clinic 5', ...MIA },
+  { name: 'Dr. Ronalyn Umali', dept: 'Surgery', days: [1, 3, 5], time: '10AM – 12NN', room: 'Clinic 5', ...MIA },
+  { name: 'Dr. Minda Perez', dept: 'Surgery', days: null, time: 'By schedule', room: 'Clinic 5', ...MIA }
 ];
 
+const directory = [
+  ['Billing', ['09190979155']],
+  ['Cardiovascular Unit', ['09190079056']],
+  ['Dental Clinic', ['09498828053']],
+  ['Derma Clinic', ['09189598687']],
+  ['EEG Center', ['09985355613']],
+  ['Emergency Room', ['09190979153']],
+  ['Health & Wellness Center', ['09209138950']],
+  ["Health and Women's Center", ['09190979153']],
+  ['Hemodialysis', ['09399838414', '09275623645']],
+  ['Histopath Department', ['09088901910']],
+  ['HMO', ['09190978585', '09189149809', '09209663580']],
+  ['Human Resource', ['09295714209']],
+  ['Neuropsych Department', ['09681756620']],
+  ['Ophthalmology Department', ['09989526707']],
+  ['Operating Room', ['09688582106']],
+  ['OPD Clinic 4', ['09478970588']],
+  ['OPD Clinic 5', ['09681315769']],
+  ['Pathology / Laboratory', ['09190979152']],
+  ['Pharmacy', ['09190979160']],
+  ['PhilHealth', ['09088901932']],
+  ['YAKAP Konsulta', ['09088996951']],
+  ['Radiology', ['09190979154']],
+  ['Rehabilitation / Physical Therapy', ['09088901934']],
+  ['Sleep Center', ['09985355613']],
+  ['Smile Train Clinic', ['09688622151']]
+];
+
+const services = [
+  { name: 'Emergency Room', icon: '🚑', desc: 'Open 24 hours for urgent and emergency care.', phone: '09190979153', urgent: true },
+  { name: 'Cardiovascular Unit', icon: '❤️', desc: 'Heart tests and care for heart conditions.', phone: '09190079056' },
+  { name: 'Hemodialysis', icon: '🩸', desc: 'Dialysis sessions for patients with kidney disease.', phone: '09399838414' },
+  { name: 'Pathology / Laboratory', icon: '🧪', desc: 'Blood tests, lab work and histopathology.', phone: '09190979152' },
+  { name: 'Radiology', icon: '🩻', desc: 'X-ray and other imaging tests.', phone: '09190979154' },
+  { name: 'Ophthalmology', icon: '👁️', desc: 'Eye check-ups and eye surgery, with a trained ophthalmic OR nursing team.', phone: '09989526707' },
+  { name: "Health and Women's Center", icon: '🤰', desc: "Women's health care, working with our OB-GYN doctors.", phone: '09190979153' },
+  { name: 'Rehabilitation / Physical Therapy', icon: '🦵', desc: 'Therapy to help you recover movement and strength.', phone: '09088901934' },
+  { name: 'Dental Clinic', icon: '🦷', desc: 'Dental check-ups and treatment.', phone: '09498828053' },
+  { name: 'Sleep Center & EEG', icon: '🧠', desc: 'Sleep studies and brain-wave (EEG) tests.', phone: '09985355613' },
+  { name: 'Smile Train Clinic', icon: '😊', desc: 'Care for cleft lip and palate.', phone: '09688622151' },
+  { name: 'Pharmacy', icon: '💊', desc: 'In-house pharmacy for your prescriptions.', phone: '09190979160' }
+];
+
+const hmos = [
+  'AXA', 'Amaphil', 'Avega', 'Coop Health', 'AsianCare', 'Etiqa', 'Cocolife', 'Fortune Life',
+  'Forticare', 'Generali', 'Intellicare', 'HMI', 'IMS Wellth Care', 'Kaiser', 'Maxicare',
+  'Medicare Plus', 'InLife iCare', 'MedAsia', 'MediCard', 'WellCare', 'MedoCare',
+  'Pacific Cross', 'PhilCare', 'ValuCare', 'Sun Life Grepa'
+];
 
 const faqs = [
-  { q: 'Do I need a referral to see a specialist?', a: 'Not always. Many departments accept self-referrals; some insurance plans require one. Our front desk can check for you.' },
-  { q: 'What should I bring to my appointment?', a: 'A photo ID, your insurance card, a list of current medications, and any recent test results.' },
-  { q: 'What are the visiting hours?', a: 'Visiting times differ by ward. Please ask at the front desk or the nurses\' station.' },
-  { q: 'Is parking available?', a: 'Yes. Visitor parking is next to the main entrance, with free drop-off spaces at the ER.' }
+  { q: 'How do I book an appointment?', a: "Call or text the doctor's secretary using the number in the doctors' schedule, or use the booking form on this page to prepare a text message. The secretary will confirm your schedule." },
+  { q: 'Is the Emergency Room open at night and on holidays?', a: 'Yes. The Emergency Room is open 24 hours, every day, including holidays. Call 0919 097 9153.' },
+  { q: 'Do you accept my HMO?', a: `We are accredited with ${hmos.length} HMOs, including Maxicare, MediCard, Intellicare and PhilCare. See the full list in the HMO section, or call our HMO desk.` },
+  { q: 'What does "on call" mean in the schedule?', a: "The doctor has no fixed clinic hours. Contact the secretary and they will set a schedule with the doctor for you." },
+  { q: 'What should I bring to my appointment?', a: 'A valid ID, your HMO or PhilHealth card if you have one, a list of your current medicines, and any recent test results.' },
+  { q: 'Where are you located?', a: 'J.P. Rizal Street, Lalud, Calapan City, Oriental Mindoro. Most doctors\u2019 clinics are on the 3rd floor.' }
 ];
 
-const deptName = id => departments.find(d => d.id === id)?.name ?? id;
-const initials = name => name.replace('Dr. ', '').split(' ').map(p => p[0]).join('');
+// =====================================================================
+// Helpers
+// =====================================================================
 const $ = sel => document.querySelector(sel);
+const DAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const DAY_LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const fmtPhone = p => p.replace(/^(\d{4})(\d{3})(\d{4})$/, '$1 $2 $3');
+const telHref = p => 'tel:+63' + p.slice(1);
+const phoneLink = (p, cls = 'text-brand-700 hover:underline') => `<a href="${telHref(p)}" class="${cls}">${fmtPhone(p)}</a>`;
+const daysText = d => d ? d.map(i => DAY_SHORT[i]).join(', ') : '';
+const scheduleText = d => d.days ? `${daysText(d.days)} · ${d.time}` : d.time;
+const initials = name => name.replace(/^Dr\.\s*/, '').replace(/,.*$/, '').split(/[\s-]+/)
+  .filter(w => /^[A-Z]/.test(w) && !/\.$/.test(w)).map(w => w[0]).slice(0, 2).join('');
+const specialties = [...new Set(doctors.map(d => d.dept))];
+const today = new Date().getDay();
 
-// ---------- Services ----------
-$('#servicesGrid').innerHTML = departments.map(d => `
-  <article class="reveal group rounded-2xl bg-white p-6 border border-slate-200 hover:border-brand-500 hover:shadow-lg transition">
-    <div class="grid place-items-center w-12 h-12 rounded-xl bg-brand-50 text-2xl" aria-hidden="true">${d.icon}</div>
-    <h3 class="mt-4 text-lg font-semibold">${d.name}</h3>
-    <p class="mt-2 text-sm text-slate-600">${d.desc}</p>
-    <button data-book="${d.id}" class="mt-4 text-sm font-semibold text-brand-700 group-hover:underline">Book in ${d.name} →</button>
-  </article>`).join('');
-
-document.addEventListener('click', e => {
-  const btn = e.target.closest('[data-book]');
-  if (!btn) return;
-  $('#department').value = btn.dataset.book;
-  fillDoctorSelect();
-  if (btn.dataset.doctor) $('#doctor').value = btn.dataset.doctor;
-  $('#appointment').scrollIntoView({ behavior: 'smooth' });
+// Fill in counts shown around the page
+const counts = { doctors: doctors.length, specialties: specialties.length, hmos: hmos.length };
+document.querySelectorAll('[data-count]').forEach(el => {
+  el.dataset.target = counts[el.dataset.count];
+  if (!el.classList.contains('counter')) el.textContent = counts[el.dataset.count];
 });
 
-// ---------- Doctors ----------
+// =====================================================================
+// Services
+// =====================================================================
+$('#servicesGrid').innerHTML = services.map(s => `
+  <article class="reveal rounded-2xl bg-white p-6 border ${s.urgent ? 'border-red-200' : 'border-slate-200'} hover:shadow-lg transition flex flex-col">
+    <div class="grid place-items-center w-12 h-12 rounded-xl ${s.urgent ? 'bg-red-50' : 'bg-brand-50'} text-2xl" aria-hidden="true">${s.icon}</div>
+    <h3 class="mt-4 font-semibold">${s.name}</h3>
+    <p class="mt-2 text-sm text-slate-600 flex-1">${s.desc}</p>
+    <p class="mt-4 text-sm font-medium">📞 ${phoneLink(s.phone, s.urgent ? 'text-red-600 hover:underline' : undefined)}</p>
+  </article>`).join('');
+
+// =====================================================================
+// Doctors
+// =====================================================================
 let activeDept = 'all';
 const palette = ['bg-brand-100 text-brand-700', 'bg-sky-100 text-sky-700', 'bg-amber-100 text-amber-700', 'bg-rose-100 text-rose-700'];
+$('#todayName').textContent = DAY_LONG[today];
 
 function renderFilters() {
-  const items = [{ id: 'all', name: 'All' }, ...departments];
-  $('#deptFilters').innerHTML = items.map(d => `
-    <button role="tab" aria-selected="${d.id === activeDept}" data-dept="${d.id}"
-      class="rounded-full px-4 py-1.5 text-sm font-medium border transition ${d.id === activeDept
+  const items = [['all', `All (${doctors.length})`], ...specialties.map(s => [s, s])];
+  $('#deptChips').innerHTML = items.map(([id, label]) => `
+    <button type="button" aria-pressed="${id === activeDept}" data-dept="${id}"
+      class="rounded-full px-4 py-1.5 text-sm font-medium border transition ${id === activeDept
         ? 'bg-brand-600 border-brand-600 text-white'
-        : 'bg-white border-slate-300 text-slate-600 hover:border-brand-500'}">${d.name}</button>`).join('');
+        : 'bg-white border-slate-300 text-slate-600 hover:border-brand-500'}">${label}</button>`).join('');
+  $('#deptFilter').innerHTML = items.map(([id, label]) =>
+    `<option value="${id}" ${id === activeDept ? 'selected' : ''}>${label}</option>`).join('');
 }
 
 function renderDoctors() {
   const q = $('#doctorSearch').value.trim().toLowerCase();
+  const todayOnly = $('#todayOnly').checked;
   const list = doctors.filter(d =>
-    (activeDept === 'all' || d.dept === activeDept) && d.name.toLowerCase().includes(q));
-  $('#doctorGrid').innerHTML = list.map(d => `
-    <article class="rounded-2xl border border-slate-200 p-6 text-center hover:shadow-lg transition">
-      <div class="mx-auto grid place-items-center w-20 h-20 rounded-full text-xl font-bold ${palette[doctors.indexOf(d) % palette.length]}">${initials(d.name)}</div>
-      <h3 class="mt-4 font-semibold">${d.name}</h3>
-      <p class="text-sm text-slate-500">${d.role}</p>
-      <p class="mt-1 text-xs text-slate-400">${deptName(d.dept)} · ${d.years} yrs experience</p>
-      <button data-book="${d.dept}" data-doctor="${d.name}" class="mt-4 w-full rounded-lg border border-brand-600 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-600 hover:text-white transition">Book</button>
-    </article>`).join('');
+    (activeDept === 'all' || d.dept === activeDept) &&
+    (d.name.toLowerCase().includes(q) || d.dept.toLowerCase().includes(q)) &&
+    (!todayOnly || (d.days && d.days.includes(today))));
+  $('#doctorGrid').innerHTML = list.map(d => {
+    const inToday = d.days && d.days.includes(today);
+    return `
+    <article class="rounded-2xl border border-slate-200 p-5 hover:shadow-lg transition flex flex-col">
+      <div class="flex items-start gap-4">
+        <div class="grid place-items-center w-14 h-14 shrink-0 rounded-full text-lg font-bold ${palette[doctors.indexOf(d) % palette.length]}" aria-hidden="true">${initials(d.name)}</div>
+        <div class="min-w-0">
+          <h3 class="font-semibold leading-snug">${d.name}</h3>
+          <p class="text-sm text-brand-700">${d.dept}</p>
+        </div>
+      </div>
+      <dl class="mt-4 space-y-1.5 text-sm text-slate-600 flex-1">
+        <div class="flex gap-2"><dt class="w-20 shrink-0 text-slate-400">Schedule</dt><dd>${scheduleText(d)}${inToday ? ' <span class="ml-1 rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700">Today</span>' : ''}</dd></div>
+        <div class="flex gap-2"><dt class="w-20 shrink-0 text-slate-400">Room</dt><dd>${d.room === 'Wound Care Center' ? d.room : '3rd Floor, ' + d.room}</dd></div>
+        <div class="flex gap-2"><dt class="w-20 shrink-0 text-slate-400">Secretary</dt><dd>${d.secretary}</dd></div>
+        <div class="flex gap-2"><dt class="w-20 shrink-0 text-slate-400">Contact</dt><dd>${phoneLink(d.phone)}</dd></div>
+      </dl>
+      <button type="button" data-book="${doctors.indexOf(d)}" class="mt-4 w-full rounded-lg border border-brand-600 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-600 hover:text-white transition">Book with this doctor</button>
+    </article>`;
+  }).join('');
   $('#noDoctors').classList.toggle('hidden', list.length > 0);
 }
 
-$('#deptFilters').addEventListener('click', e => {
-  const btn = e.target.closest('[data-dept]');
-  if (!btn) return;
-  activeDept = btn.dataset.dept;
-  renderFilters();
-  renderDoctors();
-});
+function setDept(id) { activeDept = id; renderFilters(); renderDoctors(); }
+$('#deptChips').addEventListener('click', e => { const b = e.target.closest('[data-dept]'); if (b) setDept(b.dataset.dept); });
+$('#deptFilter').addEventListener('change', e => setDept(e.target.value));
 $('#doctorSearch').addEventListener('input', renderDoctors);
+$('#todayOnly').addEventListener('change', renderDoctors);
 renderFilters();
 renderDoctors();
 
-// ---------- Appointment form ----------
-$('#department').insertAdjacentHTML('beforeend',
-  departments.map(d => `<option value="${d.id}">${d.name}</option>`).join(''));
+// =====================================================================
+// HMOs and directory
+// =====================================================================
+$('#hmoList').innerHTML = hmos.map(h =>
+  `<li class="rounded-xl bg-white border border-slate-200 px-4 py-3 text-center text-sm font-semibold text-slate-700">${h}</li>`).join('');
+$('#hmoPhones').innerHTML = directory.find(([n]) => n === 'HMO')[1].map(p => phoneLink(p)).join('');
+
+function renderDirectory() {
+  const q = $('#dirSearch').value.trim().toLowerCase();
+  const list = directory.filter(([n]) => n.toLowerCase().includes(q));
+  $('#dirList').innerHTML = list.map(([n, phones]) => `
+    <li class="flex items-start justify-between gap-4 border-b border-slate-100 py-3 text-sm">
+      <span class="font-medium">${n}</span>
+      <span class="text-right flex flex-col">${phones.map(p => phoneLink(p, n === 'Emergency Room' ? 'text-red-600 font-medium hover:underline' : undefined)).join('')}</span>
+    </li>`).join('');
+  $('#noDir').classList.toggle('hidden', list.length > 0);
+}
+$('#dirSearch').addEventListener('input', renderDirectory);
+renderDirectory();
+
+// =====================================================================
+// Appointment form (prepares an SMS to the doctor's secretary)
+// =====================================================================
+const form = $('#apptForm');
+form.elements.department.insertAdjacentHTML('beforeend',
+  specialties.map(s => `<option value="${s}">${s}</option>`).join(''));
 
 function fillDoctorSelect() {
-  const dept = $('#department').value;
-  const opts = doctors.filter(d => d.dept === dept)
-    .map(d => `<option value="${d.name}">${d.name}</option>`).join('');
-  $('#doctor').innerHTML = `<option value="">Any available</option>${opts}`;
+  const dept = form.elements.department.value;
+  const opts = doctors.map((d, i) => d.dept === dept ? `<option value="${i}">${d.name}</option>` : '').join('');
+  form.elements.doctor.innerHTML = dept ? `<option value="">Select…</option>${opts}` : '<option value="">Choose a specialty first</option>';
+  showDoctorInfo();
 }
-$('#department').addEventListener('change', fillDoctorSelect);
+function selectedDoctor() { const v = form.elements.doctor.value; return v === '' ? null : doctors[+v]; }
+function showDoctorInfo() {
+  const d = selectedDoctor(), box = $('#doctorInfo');
+  box.classList.toggle('hidden', !d);
+  if (d) box.textContent = `${d.name}: ${scheduleText(d)}. Secretary: ${d.secretary}, ${fmtPhone(d.phone)}.`;
+}
+form.elements.department.addEventListener('change', fillDoctorSelect);
+form.elements.doctor.addEventListener('change', () => { showDoctorInfo(); if (form.elements.date.value) validateField('date'); });
 
 const toISO = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
-$('#date').min = toISO(tomorrow);
+form.elements.date.min = toISO(tomorrow);
 
+const dateError = document.querySelector('.error[data-for="date"]');
 const validators = {
   name: v => v.trim().length >= 2,
-  phone: v => /^[+\d][\d\s().-]{6,}$/.test(v.trim()),
-  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
   department: v => v !== '',
-  date: v => !!v && v >= $('#date').min,
-  time: v => v !== ''
+  doctor: v => v !== '',
+  date: v => {
+    dateError.textContent = 'Pick a date from tomorrow on.';
+    if (!v || v < form.elements.date.min) return false;
+    const d = selectedDoctor();
+    if (d && d.days && !d.days.includes(new Date(v + 'T00:00').getDay())) {
+      dateError.textContent = `${d.name} is in clinic on ${daysText(d.days)} only. Please pick one of those days.`;
+      return false;
+    }
+    return true;
+  }
 };
 
 function validateField(name) {
-  const input = $('#apptForm').elements[name];
+  const input = form.elements[name];
   const ok = validators[name](input.value);
   input.classList.toggle('invalid', !ok);
   input.setAttribute('aria-invalid', String(!ok));
   document.querySelector(`.error[data-for="${name}"]`).classList.toggle('show', !ok);
   return ok;
 }
+Object.keys(validators).forEach(name => form.elements[name].addEventListener('blur', () => validateField(name)));
 
-Object.keys(validators).forEach(name => {
-  $('#apptForm').elements[name].addEventListener('blur', () => validateField(name));
-});
-
-$('#apptForm').addEventListener('submit', e => {
+form.addEventListener('submit', e => {
   e.preventDefault();
-  const results = Object.keys(validators).map(validateField);
-  if (results.includes(false)) {
-    $('#apptForm').querySelector('.invalid')?.focus();
+  if (Object.keys(validators).map(validateField).includes(false)) {
+    form.querySelector('.invalid')?.focus();
     return;
   }
-  const f = e.target.elements;
-  const date = new Date(f.date.value + 'T00:00').toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
-  $('#modalBody').textContent =
-    `Thanks, ${f.name.value.trim().split(' ')[0]}. We've noted your request for ${deptName(f.department.value)}` +
-    `${f.doctor.value ? ` with ${f.doctor.value}` : ''} on ${date} at ${f.time.value}. We'll call ${f.phone.value.trim()} to confirm.`;
+  const d = selectedDoctor(), f = form.elements;
+  const date = new Date(f.date.value + 'T00:00').toLocaleDateString('en-PH', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+  const msg = `Good day! I would like to request an appointment with ${d.name} (${d.dept}) on ${date}.\n` +
+    `Patient: ${f.name.value.trim()}` + (f.notes.value.trim() ? `\nReason: ${f.notes.value.trim()}` : '') +
+    `\nThank you.`;
+  $('#modalTo').textContent = `To ${d.secretary}, ${d.name}'s secretary · ${fmtPhone(d.phone)}`;
+  $('#modalMsg').value = msg;
+  $('#modalSms').href = `sms:${d.phone}?&body=${encodeURIComponent(msg)}`;
+  $('#modalCall').href = telHref(d.phone);
+  $('#modalCopy').textContent = 'Copy text';
   openModal();
-  e.target.reset();
-  fillDoctorSelect();
 });
 
-// ---------- Modal ----------
+// Booking buttons on doctor cards
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-book]');
+  if (!btn) return;
+  const d = doctors[+btn.dataset.book];
+  form.elements.department.value = d.dept;
+  fillDoctorSelect();
+  form.elements.doctor.value = btn.dataset.book;
+  showDoctorInfo();
+  $('#appointment').scrollIntoView({ behavior: 'smooth' });
+});
+
+// =====================================================================
+// Modal
+// =====================================================================
 const modal = $('#modal');
-function openModal() { modal.classList.remove('hidden'); modal.classList.add('flex'); $('#modalClose').focus(); }
+function openModal() { modal.classList.remove('hidden'); modal.classList.add('flex'); $('#modalSms').focus(); }
 function closeModal() { modal.classList.add('hidden'); modal.classList.remove('flex'); }
 $('#modalClose').addEventListener('click', closeModal);
 modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+$('#modalCopy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('#modalMsg').value); }
+  catch { $('#modalMsg').select(); document.execCommand('copy'); }
+  $('#modalCopy').textContent = 'Copied ✓';
+});
 
-// ---------- FAQ accordion ----------
+// =====================================================================
+// FAQ accordion
+// =====================================================================
 $('#faq').innerHTML = faqs.map((f, i) => `
   <div>
     <button class="faq-q w-full flex items-center justify-between py-5 text-left font-medium" aria-expanded="false" aria-controls="faq-${i}">
@@ -169,7 +327,9 @@ $('#faq').addEventListener('click', e => {
   btn.querySelector('span').style.transform = open ? '' : 'rotate(45deg)';
 });
 
-// ---------- Mobile menu ----------
+// =====================================================================
+// Mobile menu, scroll effects
+// =====================================================================
 const menuBtn = $('#menuBtn'), mobileMenu = $('#mobileMenu');
 menuBtn.addEventListener('click', () => {
   const open = mobileMenu.classList.toggle('hidden') === false;
@@ -179,7 +339,6 @@ mobileMenu.addEventListener('click', e => {
   if (e.target.closest('a')) { mobileMenu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded', 'false'); }
 });
 
-// ---------- Scroll effects ----------
 const toTop = $('#toTop');
 window.addEventListener('scroll', () => {
   $('#header').classList.toggle('shadow-md', window.scrollY > 10);
@@ -187,20 +346,15 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-// Active nav link
 const navLinks = document.querySelectorAll('.nav-link');
 const sectionObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (!entry.isIntersecting) return;
-    navLinks.forEach(a => {
-      const active = a.getAttribute('href') === `#${entry.target.id}`;
-      a.classList.toggle('text-brand-600', active);
-    });
+    navLinks.forEach(a => a.classList.toggle('text-brand-600', a.getAttribute('href') === `#${entry.target.id}`));
   });
 }, { rootMargin: '-50% 0px -50% 0px' });
-['services', 'doctors', 'about', 'contact'].forEach(id => sectionObserver.observe(document.getElementById(id)));
+['services', 'doctors', 'hmo', 'about', 'contact'].forEach(id => sectionObserver.observe(document.getElementById(id)));
 
-// Reveal on scroll
 const revealObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) { entry.target.classList.add('in'); revealObserver.unobserve(entry.target); }
@@ -208,7 +362,6 @@ const revealObserver = new IntersectionObserver(entries => {
 }, { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-// Counters
 const counterObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (!entry.isIntersecting) return;
