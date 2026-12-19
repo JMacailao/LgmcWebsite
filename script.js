@@ -126,27 +126,28 @@ document.querySelectorAll('[data-count]').forEach(el => {
 // Services
 // =====================================================================
 $('#servicesGrid').innerHTML = services.map(s => `
-  <article class="reveal rounded-2xl bg-white p-6 border ${s.urgent ? 'border-red-200' : 'border-slate-200'} hover:shadow-lg transition flex flex-col">
-    <div class="grid place-items-center w-12 h-12 rounded-xl ${s.urgent ? 'bg-red-50' : 'bg-brand-50'} text-2xl ${s.urgent ? 'text-red-600' : 'text-brand-600'}" aria-hidden="true"><i class="fi-rr-${s.icon} leading-none flex"></i></div>
-    <h3 class="mt-4 font-semibold">${s.name}</h3>
-    <p class="mt-2 text-sm text-slate-600 flex-1">${s.desc}</p>
-    <p class="mt-4 text-sm font-medium flex items-center gap-2"><i class="fi-rr-phone-call text-slate-400 leading-none flex" aria-hidden="true"></i>${phoneLink(s.phone, s.urgent ? 'text-red-600 hover:underline' : undefined)}</p>
+  <article class="reveal group relative border-r border-b border-slate-200 p-8 flex flex-col bg-white hover:bg-cream transition-colors">
+    <span class="absolute inset-x-0 top-0 h-0.5 ${s.urgent ? 'bg-crimson-600' : 'bg-brand-600'} scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500"></span>
+    <i class="fi-rr-${s.icon} text-3xl leading-none flex ${s.urgent ? 'text-crimson-600' : 'text-brand-700'}" aria-hidden="true"></i>
+    <h3 class="mt-6 font-serif text-xl text-brand-900">${s.name}</h3>
+    <p class="mt-3 text-sm text-slate-600 leading-relaxed flex-1">${s.desc}</p>
+    <p class="mt-6 text-sm font-semibold flex items-center gap-2"><i class="fi-rr-phone-call text-slate-400 leading-none flex" aria-hidden="true"></i>${phoneLink(s.phone, s.urgent ? 'text-crimson-600 hover:underline' : undefined)}</p>
   </article>`).join('');
 
 // =====================================================================
 // Doctors
 // =====================================================================
 let activeDept = 'all';
-const palette = ['bg-brand-100 text-brand-700', 'bg-sky-100 text-sky-700', 'bg-amber-100 text-amber-700', 'bg-rose-100 text-rose-700'];
+const palette = ['bg-brand-900 text-white', 'bg-brand-100 text-brand-900', 'bg-crimson-600 text-white', 'bg-white text-brand-900 ring-1 ring-slate-300'];
 $('#todayName').textContent = DAY_LONG[today];
 
 function renderFilters() {
   const items = [['all', `All (${doctors.length})`], ...specialties.map(s => [s, s])];
   $('#deptChips').innerHTML = items.map(([id, label]) => `
     <button type="button" aria-pressed="${id === activeDept}" data-dept="${id}"
-      class="rounded-full px-4 py-1.5 text-sm font-medium border transition ${id === activeDept
-        ? 'bg-brand-600 border-brand-600 text-white'
-        : 'bg-white border-slate-300 text-slate-600 hover:border-brand-500'}">${label}</button>`).join('');
+      class="px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] border transition ${id === activeDept
+        ? 'bg-brand-900 border-brand-900 text-white'
+        : 'bg-white border-slate-300 text-slate-600 hover:border-brand-900 hover:text-brand-900'}">${label}</button>`).join('');
   $('#deptFilter').innerHTML = items.map(([id, label]) =>
     `<option value="${id}" ${id === activeDept ? 'selected' : ''}>${label}</option>`).join('');
 }
@@ -161,27 +162,35 @@ function renderDoctors() {
   $('#doctorGrid').innerHTML = list.map(d => {
     const inToday = d.days && d.days.includes(today);
     return `
-    <article class="rounded-2xl border border-slate-200 p-5 hover:shadow-lg transition flex flex-col">
+    <article class="bg-white border-t-4 ${inToday ? 'border-crimson-600' : 'border-brand-900'} p-6 shadow-sm hover:shadow-xl transition-shadow flex flex-col">
       <div class="flex items-start gap-4">
-        <div class="grid place-items-center w-14 h-14 shrink-0 rounded-full text-lg font-bold ${palette[doctors.indexOf(d) % palette.length]}" aria-hidden="true">${initials(d.name)}</div>
+        <div class="grid place-items-center w-14 h-14 shrink-0 rounded-full font-serif text-lg ${palette[doctors.indexOf(d) % palette.length]}" aria-hidden="true">${initials(d.name)}</div>
         <div class="min-w-0">
-          <h3 class="font-semibold leading-snug">${d.name}</h3>
-          <p class="text-sm text-brand-700">${d.dept}</p>
+          <h3 class="font-serif text-xl leading-snug text-brand-900">${d.name}</h3>
+          <p class="mt-1 text-xs font-semibold uppercase tracking-[0.1em] text-crimson-600">${d.dept}</p>
         </div>
       </div>
-      <dl class="mt-4 space-y-1.5 text-sm text-slate-600 flex-1">
-        <div class="flex gap-2"><dt class="w-20 shrink-0 text-slate-400">Schedule</dt><dd>${scheduleText(d)}${inToday ? ' <span class="ml-1 rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700">Today</span>' : ''}</dd></div>
-        <div class="flex gap-2"><dt class="w-20 shrink-0 text-slate-400">Room</dt><dd>${d.room === 'Wound Care Center' ? d.room : '3rd Floor, ' + d.room}</dd></div>
-        <div class="flex gap-2"><dt class="w-20 shrink-0 text-slate-400">Secretary</dt><dd>${d.secretary}</dd></div>
-        <div class="flex gap-2"><dt class="w-20 shrink-0 text-slate-400">Contact</dt><dd>${phoneLink(d.phone)}</dd></div>
+      <dl class="mt-5 pt-5 border-t border-slate-100 space-y-2 text-sm text-slate-600 flex-1">
+        <div class="flex gap-2"><dt class="w-20 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-slate-400 pt-0.5">Schedule</dt><dd>${scheduleText(d)}${inToday ? ' <span class="ml-1 bg-crimson-600 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">Today</span>' : ''}</dd></div>
+        <div class="flex gap-2"><dt class="w-20 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-slate-400 pt-0.5">Room</dt><dd>${d.room === 'Wound Care Center' ? d.room : '3rd Floor, ' + d.room}</dd></div>
+        <div class="flex gap-2"><dt class="w-20 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-slate-400 pt-0.5">Secretary</dt><dd>${d.secretary}</dd></div>
+        <div class="flex gap-2"><dt class="w-20 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-slate-400 pt-0.5">Contact</dt><dd>${phoneLink(d.phone)}</dd></div>
       </dl>
-      <button type="button" data-book="${doctors.indexOf(d)}" class="mt-4 w-full rounded-lg border border-brand-600 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-600 hover:text-white transition">Book with this doctor</button>
+      <button type="button" data-book="${doctors.indexOf(d)}" class="mt-6 w-full border-2 border-brand-900 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-brand-900 hover:bg-brand-900 hover:text-white transition">Book with this doctor</button>
     </article>`;
   }).join('');
   $('#noDoctors').classList.toggle('hidden', list.length > 0);
 }
 
 function setDept(id) { activeDept = id; renderFilters(); renderDoctors(); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-goto-dept]');
+  if (!b) return;
+  $('#doctorSearch').value = '';
+  $('#todayOnly').checked = false;
+  setDept(b.dataset.gotoDept);
+  $('#doctors').scrollIntoView({ behavior: 'smooth' });
+});
 $('#deptChips').addEventListener('click', e => { const b = e.target.closest('[data-dept]'); if (b) setDept(b.dataset.dept); });
 $('#deptFilter').addEventListener('change', e => setDept(e.target.value));
 $('#doctorSearch').addEventListener('input', renderDoctors);
@@ -193,16 +202,16 @@ renderDoctors();
 // HMOs and directory
 // =====================================================================
 $('#hmoList').innerHTML = hmos.map(h =>
-  `<li class="rounded-xl bg-white border border-slate-200 px-4 py-3 text-center text-sm font-semibold text-slate-700">${h}</li>`).join('');
+  `<li class="border-r border-b border-slate-200 px-4 py-6 text-center font-serif text-lg text-brand-900 hover:bg-cream transition-colors">${h}</li>`).join('');
 $('#hmoPhones').innerHTML = directory.find(([n]) => n === 'HMO')[1].map(p => phoneLink(p)).join('');
 
 function renderDirectory() {
   const q = $('#dirSearch').value.trim().toLowerCase();
   const list = directory.filter(([n]) => n.toLowerCase().includes(q));
   $('#dirList').innerHTML = list.map(([n, phones]) => `
-    <li class="flex items-start justify-between gap-4 border-b border-slate-100 py-3 text-sm">
+    <li class="flex items-start justify-between gap-4 border-b border-slate-300/70 py-3 text-sm">
       <span class="font-medium">${n}</span>
-      <span class="text-right flex flex-col">${phones.map(p => phoneLink(p, n === 'Emergency Room' ? 'text-red-600 font-medium hover:underline' : undefined)).join('')}</span>
+      <span class="text-right flex flex-col">${phones.map(p => phoneLink(p, n === 'Emergency Room' ? 'text-crimson-600 font-semibold hover:underline' : undefined)).join('')}</span>
     </li>`).join('');
   $('#noDir').classList.toggle('hidden', list.length > 0);
 }
@@ -313,10 +322,10 @@ $('#modalCopy').addEventListener('click', async () => {
 // =====================================================================
 $('#faq').innerHTML = faqs.map((f, i) => `
   <div>
-    <button class="faq-q w-full flex items-center justify-between py-5 text-left font-medium" aria-expanded="false" aria-controls="faq-${i}">
-      ${f.q}<span class="ml-4 text-brand-600 text-xl transition-transform" aria-hidden="true">+</span>
+    <button class="faq-q w-full flex items-center justify-between gap-6 py-6 text-left font-serif text-xl text-brand-900" aria-expanded="false" aria-controls="faq-${i}">
+      ${f.q}<i class="fi-rr-plus shrink-0 text-base text-crimson-600 leading-none flex transition-transform" aria-hidden="true"></i>
     </button>
-    <div id="faq-${i}" class="hidden pb-5 text-slate-600">${f.a}</div>
+    <div id="faq-${i}" class="hidden pb-6 text-slate-600 leading-relaxed max-w-2xl">${f.a}</div>
   </div>`).join('');
 $('#faq').addEventListener('click', e => {
   const btn = e.target.closest('.faq-q');
@@ -324,7 +333,7 @@ $('#faq').addEventListener('click', e => {
   const open = btn.getAttribute('aria-expanded') === 'true';
   btn.setAttribute('aria-expanded', String(!open));
   btn.nextElementSibling.classList.toggle('hidden', open);
-  btn.querySelector('span').style.transform = open ? '' : 'rotate(45deg)';
+  btn.querySelector('i').style.transform = open ? '' : 'rotate(45deg)';
 });
 
 // =====================================================================
@@ -334,26 +343,32 @@ const menuBtn = $('#menuBtn'), mobileMenu = $('#mobileMenu');
 menuBtn.addEventListener('click', () => {
   const open = mobileMenu.classList.toggle('hidden') === false;
   menuBtn.setAttribute('aria-expanded', String(open));
+  updateHeader();
 });
 mobileMenu.addEventListener('click', e => {
-  if (e.target.closest('a')) { mobileMenu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded', 'false'); }
+  if (e.target.closest('a')) { mobileMenu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded', 'false'); updateHeader(); }
 });
 
 const toTop = $('#toTop');
-window.addEventListener('scroll', () => {
-  $('#header').classList.toggle('shadow-md', window.scrollY > 10);
+const header = $('#header');
+function updateHeader() {
+  const scrolled = window.scrollY > 40;
+  header.classList.toggle('solid', scrolled || !mobileMenu.classList.contains('hidden'));
+  header.classList.toggle('compact', scrolled);
   toTop.classList.toggle('hidden', window.scrollY < 600);
-}, { passive: true });
+}
+window.addEventListener('scroll', updateHeader, { passive: true });
+updateHeader();
 toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
 const navLinks = document.querySelectorAll('.nav-link');
 const sectionObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (!entry.isIntersecting) return;
-    navLinks.forEach(a => a.classList.toggle('text-brand-600', a.getAttribute('href') === `#${entry.target.id}`));
+    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`));
   });
 }, { rootMargin: '-50% 0px -50% 0px' });
-['services', 'doctors', 'hmo', 'about', 'contact'].forEach(id => sectionObserver.observe(document.getElementById(id)));
+['about', 'services', 'doctors', 'hmo', 'contact'].forEach(id => sectionObserver.observe(document.getElementById(id)));
 
 const revealObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {

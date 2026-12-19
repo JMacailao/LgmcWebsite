@@ -6,6 +6,9 @@
   <title>Luna Goco Medical Center | Calapan City, Oriental Mindoro</title>
   <meta name="description" content="Luna Goco Medical Center in Calapan City, Oriental Mindoro: 24-hour emergency room, specialist doctors' schedules, department directory and accredited HMOs." />
   <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/icons/uicons-regular-rounded.css" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -13,332 +16,445 @@
       theme: {
         extend: {
           colors: {
-            brand: { 50: '#eef3fd', 100: '#dbe5fb', 500: '#2f5fd0', 600: '#1f47b0', 700: '#1a3a8f', 900: '#0f1f4d' },
+            brand: { 50: '#eef3fd', 100: '#dbe5fb', 500: '#2f5fd0', 600: '#1f47b0', 700: '#1a3a8f', 800: '#142c6b', 900: '#0f1f4d', 950: '#0a1534' },
+            crimson: { 500: '#d0213b', 600: '#b5162e', 700: '#94102a' },
+            cream: '#f6f3ec',
             ink: '#0e1630'
           },
-          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] }
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif']
+          }
         }
       }
     };
   </script>
 </head>
 <body class="bg-white text-ink font-sans antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:px-4 focus:py-2 focus:rounded">Skip to content</a>
 
-  <!-- Emergency bar -->
-  <div class="bg-red-600 text-white text-sm">
-    <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
-      <p><span class="font-semibold">Emergency?</span> Our Emergency Room is open 24 hours, every day.</p>
-      <a href="tel:+639190979153" class="font-semibold underline underline-offset-2 hover:no-underline">Call ER: 0919 097 9153</a>
+  <!-- Header: transparent over the hero, solid once you scroll -->
+  <header id="header" class="fixed inset-x-0 top-0 z-40 transition-colors duration-300">
+    <!-- Utility bar -->
+    <div id="utilityBar" class="bg-brand-950/90 text-white/80 text-xs transition-all duration-300 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-9 flex items-center justify-between gap-4">
+        <p class="hidden sm:flex items-center gap-2"><i class="fi-rr-marker leading-none flex" aria-hidden="true"></i>J.P. Rizal Street, Lalud, Calapan City</p>
+        <div class="flex items-center gap-5 ml-auto">
+          <a href="#directory" class="hidden md:inline hover:text-white">Directory</a>
+          <a href="#hmo" class="hidden md:inline hover:text-white">HMOs</a>
+          <a href="tel:+639190979153" class="flex items-center gap-2 font-semibold text-white"><span class="inline-block w-2 h-2 rounded-full bg-crimson-500 animate-pulse"></span>Emergency 24/7: 0919 097 9153</a>
+        </div>
+      </div>
     </div>
-  </div>
-
-  <!-- Header / Nav -->
-  <header id="header" class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200 transition-shadow">
-    <nav class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-      <a href="#home" class="flex items-center gap-2 font-bold text-base sm:text-lg">
-        <img src="images/logo.png" alt="" width="40" height="40" class="w-10 h-10 object-contain" />
-        Luna Goco Medical Center
-      </a>
-      <ul class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
-        <li><a href="#services" class="nav-link hover:text-brand-600">Services</a></li>
-        <li><a href="#doctors" class="nav-link hover:text-brand-600">Doctors</a></li>
-        <li><a href="#hmo" class="nav-link hover:text-brand-600">HMOs</a></li>
-        <li><a href="#about" class="nav-link hover:text-brand-600">About</a></li>
-        <li><a href="#contact" class="nav-link hover:text-brand-600">Contact</a></li>
-      </ul>
-      <a href="#appointment" class="hidden lg:inline-flex items-center rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 transition">Book appointment</a>
-      <button id="menuBtn" class="lg:hidden p-2 rounded-lg hover:bg-slate-100" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-    </nav>
-    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 bg-white">
-      <ul class="px-4 py-3 space-y-1 font-medium">
+    <!-- Main nav -->
+    <div id="navBar" class="border-b border-white/15 transition-colors duration-300">
+      <nav class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-6">
+        <a href="#home" class="flex items-center gap-3">
+          <img src="images/logo.png" alt="" width="48" height="48" class="w-12 h-12 object-contain rounded-full bg-white p-0.5" />
+          <span class="leading-tight">
+            <span class="hdr-text block font-serif text-lg sm:text-xl font-semibold">Luna Goco</span>
+            <span class="hdr-sub block text-[11px] uppercase tracking-[0.2em]">Medical Center</span>
+          </span>
+        </a>
+        <ul class="hidden lg:flex items-center gap-8 text-[13px] font-semibold uppercase tracking-[0.12em]">
+          <li><a href="#about" class="nav-link hdr-link">About</a></li>
+          <li><a href="#services" class="nav-link hdr-link">Services</a></li>
+          <li><a href="#doctors" class="nav-link hdr-link">Doctors</a></li>
+          <li><a href="#hmo" class="nav-link hdr-link">HMOs</a></li>
+          <li><a href="#contact" class="nav-link hdr-link">Contact</a></li>
+        </ul>
+        <a href="#appointment" class="hidden lg:inline-flex items-center gap-2 bg-crimson-600 px-5 py-3 text-[13px] font-semibold uppercase tracking-[0.12em] text-white hover:bg-crimson-700 transition">Book appointment</a>
+        <button id="menuBtn" class="hdr-text lg:hidden p-2" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </nav>
+    </div>
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-slate-200 shadow-lg">
+      <ul class="px-6 py-4 space-y-1 font-serif text-xl">
+        <li><a href="#about" class="block py-2">About</a></li>
         <li><a href="#services" class="block py-2">Services</a></li>
         <li><a href="#doctors" class="block py-2">Doctors</a></li>
         <li><a href="#hmo" class="block py-2">HMOs</a></li>
-        <li><a href="#about" class="block py-2">About</a></li>
         <li><a href="#contact" class="block py-2">Contact &amp; directory</a></li>
-        <li><a href="#appointment" class="block mt-2 text-center rounded-lg bg-brand-600 py-2 text-white">Book appointment</a></li>
+        <li class="pt-3"><a href="#appointment" class="block text-center bg-crimson-600 py-3 font-sans text-sm font-semibold uppercase tracking-[0.12em] text-white">Book appointment</a></li>
       </ul>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <!-- Hero -->
-    <section id="home" class="relative overflow-hidden bg-gradient-to-br from-brand-50 via-white to-sky-50">
-      <div class="max-w-7xl mx-auto px-4 py-20 lg:py-28 grid lg:grid-cols-2 gap-12 items-center">
-        <div class="reveal">
-          <span class="inline-flex items-center gap-2 rounded-full bg-brand-100 px-3 py-1 text-xs font-semibold text-brand-700">
-            <i class="fi-rr-marker leading-none flex" aria-hidden="true"></i>
-            Calapan City, Oriental Mindoro
-          </span>
-          <h1 class="mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05]">
-            Care that puts <span class="text-brand-600">you</span> first.
-          </h1>
-          <p class="mt-5 text-lg text-slate-600 max-w-xl">
-            <span data-count="doctors"></span> specialist doctors across <span data-count="specialties"></span> specialties, an Emergency Room that never closes, and <span data-count="hmos"></span> accredited HMOs.
-          </p>
-          <div class="mt-8 flex flex-wrap gap-3">
-            <a href="#appointment" class="rounded-lg bg-brand-600 px-6 py-3 font-semibold text-white shadow-lg shadow-brand-600/20 hover:bg-brand-700 transition">Book an appointment</a>
-            <a href="#doctors" class="rounded-lg border border-slate-300 bg-white px-6 py-3 font-semibold hover:border-brand-500 hover:text-brand-700 transition">Doctors' schedule</a>
-          </div>
-        </div>
+    <section id="home" class="relative min-h-[92vh] flex flex-col text-white overflow-hidden">
+      <img src="images/building-day.jpg" alt="" class="absolute inset-0 w-full h-full object-cover scale-105" width="586" height="341" />
+      <div class="absolute inset-0 bg-gradient-to-r from-brand-950/95 via-brand-900/75 to-brand-900/30"></div>
+      <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-brand-950/90 to-transparent"></div>
 
-        <div class="reveal relative">
-          <img src="images/building-day.jpg" alt="Front of Luna Goco Medical Center with the Emergency entrance" width="586" height="341"
-               class="w-full aspect-[586/341] object-cover rounded-3xl shadow-2xl shadow-slate-300" />
-          <div class="absolute -bottom-6 left-6 right-6 sm:right-auto rounded-2xl bg-white p-4 shadow-xl border border-slate-100 flex items-center gap-3">
-            <span class="grid place-items-center w-11 h-11 rounded-xl bg-red-600 text-white shrink-0">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg>
-            </span>
-            <div>
-              <p class="font-semibold">Emergency Room</p>
-              <p class="text-sm text-slate-500">Open 24 hours · <a href="tel:+639190979153" class="text-red-600 font-medium hover:underline">0919 097 9153</a></p>
+      <div class="relative flex-1 flex items-center">
+        <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-36 pb-16">
+          <div class="max-w-3xl hero-in">
+            <p class="flex items-center gap-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.25em] text-white/80">
+              <span class="w-10 h-px bg-crimson-500"></span> Calapan City · Oriental Mindoro
+            </p>
+            <h1 class="mt-6 font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[1.05]">
+              Care that puts <em class="font-medium text-brand-100">you</em> first.
+            </h1>
+            <p class="mt-6 text-lg sm:text-xl text-white/85 max-w-2xl leading-relaxed">
+              <span data-count="doctors"></span> specialist doctors across <span data-count="specialties"></span> specialties, an Emergency Room that never closes, and <span data-count="hmos"></span> accredited HMOs.
+            </p>
+            <div class="mt-10 flex flex-wrap gap-4">
+              <a href="#appointment" class="inline-flex items-center gap-2 bg-crimson-600 px-7 py-4 text-sm font-semibold uppercase tracking-[0.12em] hover:bg-crimson-700 transition">Book an appointment</a>
+              <a href="#doctors" class="inline-flex items-center gap-2 border border-white/60 px-7 py-4 text-sm font-semibold uppercase tracking-[0.12em] hover:bg-white hover:text-brand-900 transition">Find a doctor</a>
             </div>
           </div>
         </div>
       </div>
+
+      <!-- Quick links -->
+      <div class="relative border-t border-white/15 bg-brand-950/40 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 divide-x divide-white/15">
+          <a href="#doctors" class="group flex items-center gap-4 px-4 sm:px-6 py-6 hover:bg-white/10 transition">
+            <i class="fi-rr-stethoscope text-2xl leading-none flex text-brand-100" aria-hidden="true"></i>
+            <span><span class="block font-serif text-lg">Find a doctor</span><span class="hidden sm:block text-xs text-white/60">Schedules &amp; secretaries</span></span>
+          </a>
+          <a href="#appointment" class="group flex items-center gap-4 px-4 sm:px-6 py-6 hover:bg-white/10 transition">
+            <i class="fi-rr-calendar text-2xl leading-none flex text-brand-100" aria-hidden="true"></i>
+            <span><span class="block font-serif text-lg">Book a visit</span><span class="hidden sm:block text-xs text-white/60">Text the secretary</span></span>
+          </a>
+          <a href="tel:+639190979153" class="group flex items-center gap-4 px-4 sm:px-6 py-6 hover:bg-white/10 transition border-t lg:border-t-0 border-white/15">
+            <i class="fi-rr-ambulance text-2xl leading-none flex text-crimson-500" aria-hidden="true"></i>
+            <span><span class="block font-serif text-lg">Emergency</span><span class="hidden sm:block text-xs text-white/60">Open 24 hours</span></span>
+          </a>
+          <a href="#hmo" class="group flex items-center gap-4 px-4 sm:px-6 py-6 hover:bg-white/10 transition border-t lg:border-t-0 border-white/15">
+            <i class="fi-rr-shield-check text-2xl leading-none flex text-brand-100" aria-hidden="true"></i>
+            <span><span class="block font-serif text-lg">HMOs</span><span class="hidden sm:block text-xs text-white/60"><span data-count="hmos"></span> accredited</span></span>
+          </a>
+        </div>
+      </div>
     </section>
 
-    <!-- Stats -->
-    <section class="border-y border-slate-200 bg-white">
-      <div class="max-w-7xl mx-auto px-4 py-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-        <div><p class="text-3xl md:text-4xl font-extrabold text-brand-600">24/7</p><p class="mt-1 text-sm text-slate-500">Emergency Room</p></div>
-        <div><p class="text-3xl md:text-4xl font-extrabold text-brand-600"><span class="counter" data-count="doctors">0</span></p><p class="mt-1 text-sm text-slate-500">Specialist doctors</p></div>
-        <div><p class="text-3xl md:text-4xl font-extrabold text-brand-600"><span class="counter" data-count="specialties">0</span></p><p class="mt-1 text-sm text-slate-500">Specialties</p></div>
-        <div><p class="text-3xl md:text-4xl font-extrabold text-brand-600"><span class="counter" data-count="hmos">0</span></p><p class="mt-1 text-sm text-slate-500">Accredited HMOs</p></div>
+    <!-- About / intro statement -->
+    <section id="about" class="bg-cream py-24 lg:py-32">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center reveal">
+        <img src="images/logo.png" alt="" width="64" height="64" class="mx-auto w-16 h-16 object-contain" loading="lazy" />
+        <p class="mt-6 text-xs font-semibold uppercase tracking-[0.25em] text-crimson-600">About Luna Goco</p>
+        <h2 class="mt-5 font-serif text-3xl sm:text-4xl lg:text-5xl leading-tight text-brand-900">
+          Continuing the legacy of <em>Dr. Lorman Goco</em>, caring for families in Calapan City and across Oriental Mindoro.
+        </h2>
+        <p class="mt-8 text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed">
+          Our specialists, nurses and staff work side by side in one building, from the Emergency Room on the ground floor to the doctors' clinics on the 3rd floor.
+        </p>
+        <a href="#doctors" class="mt-10 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.12em] text-brand-700 border-b-2 border-crimson-500 pb-1 hover:text-crimson-600">Meet our doctors <i class="fi-rr-arrow-small-right leading-none flex" aria-hidden="true"></i></a>
+      </div>
+    </section>
+
+    <!-- Stats band -->
+    <section class="bg-brand-900 text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 grid grid-cols-2 lg:grid-cols-4 gap-y-12">
+        <div class="text-center lg:border-r border-white/15"><p class="font-serif text-5xl lg:text-6xl">24/7</p><p class="mt-3 text-xs uppercase tracking-[0.2em] text-white/70">Emergency Room</p></div>
+        <div class="text-center lg:border-r border-white/15"><p class="font-serif text-5xl lg:text-6xl"><span class="counter" data-count="doctors">0</span></p><p class="mt-3 text-xs uppercase tracking-[0.2em] text-white/70">Specialist doctors</p></div>
+        <div class="text-center lg:border-r border-white/15"><p class="font-serif text-5xl lg:text-6xl"><span class="counter" data-count="specialties">0</span></p><p class="mt-3 text-xs uppercase tracking-[0.2em] text-white/70">Specialties</p></div>
+        <div class="text-center"><p class="font-serif text-5xl lg:text-6xl"><span class="counter" data-count="hmos">0</span></p><p class="mt-3 text-xs uppercase tracking-[0.2em] text-white/70">Accredited HMOs</p></div>
       </div>
     </section>
 
     <!-- Services -->
-    <section id="services" class="py-20 lg:py-28 bg-slate-50">
-      <div class="max-w-7xl mx-auto px-4">
-        <div class="max-w-2xl reveal">
-          <p class="text-sm font-semibold uppercase tracking-wider text-brand-600">Our services</p>
-          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">Care and tests under one roof</h2>
-          <p class="mt-4 text-slate-600">Each unit has its own phone line. Tap a number to call it directly.</p>
+    <section id="services" class="py-24 lg:py-32">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="grid lg:grid-cols-3 gap-10 items-end reveal">
+          <div class="lg:col-span-2">
+            <p class="text-xs font-semibold uppercase tracking-[0.25em] text-crimson-600">Our services</p>
+            <h2 class="mt-4 font-serif text-4xl sm:text-5xl text-brand-900">Care and tests under one roof</h2>
+          </div>
+          <p class="text-slate-600 leading-relaxed">Each unit has its own phone line. Tap a number to call it directly.</p>
         </div>
-        <div id="servicesGrid" class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        <div id="servicesGrid" class="mt-16 grid sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-slate-200"></div>
+      </div>
+    </section>
+
+    <!-- Feature: eye care -->
+    <section class="bg-cream">
+      <div class="grid lg:grid-cols-2">
+        <div class="relative min-h-[360px] lg:min-h-[560px]">
+          <img src="images/or-nursing-training.jpg" alt="Nurses holding certificates after ophthalmic operating room training" width="638" height="428" class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="flex items-center px-6 sm:px-12 lg:px-20 py-16 lg:py-24 reveal">
+          <div class="max-w-lg">
+            <p class="text-xs font-semibold uppercase tracking-[0.25em] text-crimson-600">Ophthalmology</p>
+            <h2 class="mt-4 font-serif text-4xl sm:text-5xl text-brand-900 leading-tight">Raising the standard of eye care</h2>
+            <p class="mt-6 text-lg text-slate-600 leading-relaxed">Our ophthalmic operating room nurses completed specialist training to support eye surgery at Luna Goco. Eye check-ups are on Thursdays, and our optometrist is on call.</p>
+            <button type="button" data-goto-dept="Ophthalmology" class="mt-10 inline-flex items-center gap-2 bg-brand-900 px-7 py-4 text-sm font-semibold uppercase tracking-[0.12em] text-white hover:bg-brand-700 transition">See eye doctors <i class="fi-rr-arrow-small-right leading-none flex" aria-hidden="true"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature: community -->
+    <section class="bg-white">
+      <div class="grid lg:grid-cols-2">
+        <div class="order-2 lg:order-1 flex items-center px-6 sm:px-12 lg:px-20 py-16 lg:py-24 reveal">
+          <div class="max-w-lg lg:ml-auto">
+            <p class="text-xs font-semibold uppercase tracking-[0.25em] text-crimson-600">In the community</p>
+            <h2 class="mt-4 font-serif text-4xl sm:text-5xl text-brand-900 leading-tight">A landmark of care in Calapan</h2>
+            <p class="mt-6 text-lg text-slate-600 leading-relaxed">For Breast Cancer Awareness Month we lit the hospital in pink, honoring and continuing the legacy of Dr. Lorman Goco. Our Health and Women's Center and OB-GYN doctors care for women at every stage of life.</p>
+            <button type="button" data-goto-dept="Obstetrics &amp; Gynecology" class="mt-10 inline-flex items-center gap-2 border-2 border-brand-900 px-7 py-[14px] text-sm font-semibold uppercase tracking-[0.12em] text-brand-900 hover:bg-brand-900 hover:text-white transition">See OB-GYN doctors <i class="fi-rr-arrow-small-right leading-none flex" aria-hidden="true"></i></button>
+          </div>
+        </div>
+        <div class="order-1 lg:order-2 relative min-h-[420px] lg:min-h-[620px] bg-black">
+          <img src="images/building-night.jpg" alt="Luna Goco Medical Center lit in pink at night for Breast Cancer Awareness Month" width="494" height="578" class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+        </div>
       </div>
     </section>
 
     <!-- Doctors -->
-    <section id="doctors" class="py-20 lg:py-28">
-      <div class="max-w-7xl mx-auto px-4">
-        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 reveal">
-          <div class="max-w-2xl">
-            <p class="text-sm font-semibold uppercase tracking-wider text-brand-600">Doctors' schedule</p>
-            <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">Find a doctor</h2>
-            <p class="mt-4 text-slate-600">Clinics are on the 3rd floor unless stated. Call or text the doctor's secretary to book.</p>
+    <section id="doctors" class="bg-cream py-24 lg:py-32">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="grid lg:grid-cols-3 gap-10 items-end reveal">
+          <div class="lg:col-span-2">
+            <p class="text-xs font-semibold uppercase tracking-[0.25em] text-crimson-600">Doctors' schedule</p>
+            <h2 class="mt-4 font-serif text-4xl sm:text-5xl text-brand-900">Find a doctor</h2>
+            <p class="mt-5 text-slate-600 leading-relaxed max-w-2xl">Clinics are on the 3rd floor unless stated. Call or text the doctor's secretary to book.</p>
           </div>
-          <div class="flex flex-col sm:flex-row sm:items-center gap-3">
-            <label class="inline-flex items-center gap-2 text-sm font-medium cursor-pointer select-none">
-              <input id="todayOnly" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
-              In clinic today (<span id="todayName"></span>)
-            </label>
+          <div class="flex flex-col gap-3">
             <label class="sr-only" for="doctorSearch">Search doctors</label>
-            <input id="doctorSearch" type="search" placeholder="Search by name…" class="w-full sm:w-56 rounded-lg border border-slate-300 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            <div class="relative">
+              <i class="fi-rr-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 leading-none flex" aria-hidden="true"></i>
+              <input id="doctorSearch" type="search" placeholder="Search by name or specialty" class="w-full border border-slate-300 bg-white pl-11 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+            <label class="inline-flex items-center gap-2 text-sm font-medium cursor-pointer select-none">
+              <input id="todayOnly" type="checkbox" class="w-4 h-4 border-slate-300 text-brand-600 focus:ring-brand-500" />
+              <span>Only doctors in clinic today (<span id="todayName"></span>)</span>
+            </label>
           </div>
         </div>
-        <div class="mt-8">
+        <div class="mt-10">
           <label for="deptFilter" class="sr-only">Filter by specialty</label>
           <select id="deptFilter" class="sm:hidden field"></select>
           <div id="deptChips" class="hidden sm:flex flex-wrap gap-2"></div>
         </div>
-        <div id="doctorGrid" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-        <p id="noDoctors" class="hidden mt-8 text-center text-slate-500">No doctors match. Try another specialty or clear the search.</p>
-        <p class="mt-8 text-xs text-slate-400">Schedules can change. Please call the secretary to confirm before your visit.</p>
-      </div>
-    </section>
-
-    <!-- HMO -->
-    <section id="hmo" class="py-20 lg:py-28 bg-slate-50">
-      <div class="max-w-7xl mx-auto px-4">
-        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 reveal">
-          <div class="max-w-2xl">
-            <p class="text-sm font-semibold uppercase tracking-wider text-brand-600">Accredited HMOs</p>
-            <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">We accept your HMO</h2>
-            <p class="mt-4 text-slate-600">Bring your HMO card and a valid ID. For approvals and questions, call our HMO desk.</p>
-          </div>
-          <div class="text-sm">
-            <p class="font-semibold">HMO desk</p>
-            <p id="hmoPhones" class="mt-1 flex flex-wrap gap-x-3 gap-y-1"></p>
-          </div>
-        </div>
-        <ul id="hmoList" class="reveal mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></ul>
-        <p class="mt-6 text-sm text-slate-600">We also have a PhilHealth desk and a YAKAP Konsulta desk. See the <a href="#directory" class="text-brand-700 font-medium hover:underline">directory</a> for their numbers.</p>
-      </div>
-    </section>
-
-    <!-- About -->
-    <section id="about" class="py-20 lg:py-28 bg-brand-900 text-white">
-      <div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center">
-        <div class="reveal">
-          <p class="text-sm font-semibold uppercase tracking-wider text-brand-100/80">About Luna Goco</p>
-          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">Continuing the legacy of Dr. Lorman Goco</h2>
-          <p class="mt-5 text-brand-100/90 leading-relaxed">
-            Luna Goco Medical Center carries on the work of Dr. Lorman Goco, caring for families in Calapan City and across Oriental Mindoro. Our specialists, nurses and staff work side by side in one building, from the Emergency Room to the clinics on the 3rd floor.
-          </p>
-          <ul class="mt-8 space-y-4">
-            <li class="flex gap-3"><span class="mt-1 grid place-items-center w-6 h-6 shrink-0 rounded-full bg-brand-500 text-xs"><i class="fi-rr-check leading-none flex" aria-hidden="true"></i></span><span>Emergency Room open 24 hours, every day</span></li>
-            <li class="flex gap-3"><span class="mt-1 grid place-items-center w-6 h-6 shrink-0 rounded-full bg-brand-500 text-xs"><i class="fi-rr-check leading-none flex" aria-hidden="true"></i></span><span><span data-count="doctors"></span> specialist doctors with regular clinic hours</span></li>
-            <li class="flex gap-3"><span class="mt-1 grid place-items-center w-6 h-6 shrink-0 rounded-full bg-brand-500 text-xs"><i class="fi-rr-check leading-none flex" aria-hidden="true"></i></span><span><span data-count="hmos"></span> accredited HMOs, plus a PhilHealth desk</span></li>
-          </ul>
-        </div>
-        <div class="reveal grid grid-cols-5 gap-4">
-          <figure class="col-span-3">
-            <img src="images/or-nursing-training.jpg" alt="Nurses holding certificates after ophthalmic operating room training" width="638" height="428" class="w-full h-full object-cover rounded-2xl" loading="lazy" />
-          </figure>
-          <figure class="col-span-2">
-            <img src="images/building-night.jpg" alt="Luna Goco Medical Center lit in pink at night for Breast Cancer Awareness Month" width="494" height="578" class="w-full h-full object-cover rounded-2xl" loading="lazy" />
-          </figure>
-          <p class="col-span-5 text-sm text-brand-100/80">Left: our ophthalmic operating room nurses after completing specialist training. Right: the hospital lit pink for Breast Cancer Awareness Month.</p>
-        </div>
+        <div id="doctorGrid" class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <p id="noDoctors" class="hidden mt-10 text-center text-slate-500">No doctors match. Try another specialty or clear the search.</p>
+        <p class="mt-10 text-xs text-slate-500">Schedules can change. Please call the secretary to confirm before your visit.</p>
       </div>
     </section>
 
     <!-- Appointment -->
-    <section id="appointment" class="py-20 lg:py-28 bg-gradient-to-br from-sky-50 to-brand-50">
-      <div class="max-w-3xl mx-auto px-4">
-        <div class="text-center reveal">
-          <p class="text-sm font-semibold uppercase tracking-wider text-brand-600">Appointments</p>
-          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">Book a visit</h2>
-          <p class="mt-4 text-slate-600">Choose a doctor and a day. We'll write the text message for you to send to the doctor's secretary, who will confirm your schedule.</p>
+    <section id="appointment" class="relative bg-brand-950 text-white py-24 lg:py-32 overflow-hidden">
+      <div class="absolute inset-0 opacity-[0.07] bg-[radial-gradient(circle_at_1px_1px,#fff_1px,transparent_0)] [background-size:22px_22px]"></div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-5 gap-12 lg:gap-16">
+        <div class="lg:col-span-2 reveal">
+          <p class="text-xs font-semibold uppercase tracking-[0.25em] text-crimson-500">Appointments</p>
+          <h2 class="mt-4 font-serif text-4xl sm:text-5xl leading-tight">Book a visit</h2>
+          <p class="mt-6 text-lg text-white/75 leading-relaxed">We'll write the text message for you to send to the doctor's secretary, who will confirm your schedule.</p>
+          <ol class="mt-10 space-y-6">
+            <li class="flex gap-5"><span class="font-serif text-3xl text-crimson-500 w-8">1</span><span><span class="block font-semibold">Choose a doctor</span><span class="text-sm text-white/65">By specialty, from our schedule.</span></span></li>
+            <li class="flex gap-5"><span class="font-serif text-3xl text-crimson-500 w-8">2</span><span><span class="block font-semibold">Pick a day</span><span class="text-sm text-white/65">We check it's one of the doctor's clinic days.</span></span></li>
+            <li class="flex gap-5"><span class="font-serif text-3xl text-crimson-500 w-8">3</span><span><span class="block font-semibold">Send the text</span><span class="text-sm text-white/65">Or call the secretary directly.</span></span></li>
+          </ol>
         </div>
-        <form id="apptForm" class="reveal mt-10 rounded-3xl bg-white p-6 sm:p-10 shadow-xl shadow-slate-200 grid sm:grid-cols-2 gap-5" novalidate>
+        <form id="apptForm" class="lg:col-span-3 reveal bg-white text-ink p-6 sm:p-10 grid sm:grid-cols-2 gap-5 shadow-2xl" novalidate>
           <div class="sm:col-span-2">
-            <label for="name" class="block text-sm font-medium">Patient's full name</label>
+            <label for="name" class="label">Patient's full name</label>
             <input id="name" name="name" type="text" autocomplete="name" required class="field mt-1" />
             <p class="error" data-for="name">Please enter the patient's name.</p>
           </div>
           <div>
-            <label for="department" class="block text-sm font-medium">Specialty</label>
+            <label for="department" class="label">Specialty</label>
             <select id="department" name="department" required class="field mt-1"><option value="">Select…</option></select>
             <p class="error" data-for="department">Choose a specialty.</p>
           </div>
           <div>
-            <label for="doctor" class="block text-sm font-medium">Doctor</label>
+            <label for="doctor" class="label">Doctor</label>
             <select id="doctor" name="doctor" required class="field mt-1"><option value="">Choose a specialty first</option></select>
             <p class="error" data-for="doctor">Choose a doctor.</p>
           </div>
-          <p id="doctorInfo" class="sm:col-span-2 hidden rounded-lg bg-brand-50 px-4 py-3 text-sm text-brand-900"></p>
+          <p id="doctorInfo" class="sm:col-span-2 hidden border-l-4 border-brand-600 bg-brand-50 px-4 py-3 text-sm text-brand-900"></p>
           <div class="sm:col-span-2">
-            <label for="date" class="block text-sm font-medium">Preferred date</label>
+            <label for="date" class="label">Preferred date</label>
             <input id="date" name="date" type="date" required class="field mt-1" />
             <p class="error" data-for="date">Pick a date from tomorrow on.</p>
           </div>
           <div class="sm:col-span-2">
-            <label for="notes" class="block text-sm font-medium">Reason for visit <span class="text-slate-400">(optional)</span></label>
+            <label for="notes" class="label">Reason for visit <span class="normal-case tracking-normal font-normal text-slate-400">(optional)</span></label>
             <textarea id="notes" name="notes" rows="3" class="field mt-1"></textarea>
           </div>
           <div class="sm:col-span-2">
-            <button type="submit" class="w-full rounded-lg bg-brand-600 py-3 font-semibold text-white hover:bg-brand-700 transition">Prepare my request</button>
+            <button type="submit" class="w-full bg-crimson-600 py-4 text-sm font-semibold uppercase tracking-[0.12em] text-white hover:bg-crimson-700 transition">Prepare my request</button>
           </div>
         </form>
       </div>
     </section>
 
+    <!-- HMO -->
+    <section id="hmo" class="py-24 lg:py-32">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="grid lg:grid-cols-3 gap-10 items-end reveal">
+          <div class="lg:col-span-2">
+            <p class="text-xs font-semibold uppercase tracking-[0.25em] text-crimson-600">Accredited HMOs</p>
+            <h2 class="mt-4 font-serif text-4xl sm:text-5xl text-brand-900">We accept your HMO</h2>
+            <p class="mt-5 text-slate-600 leading-relaxed max-w-2xl">Bring your HMO card and a valid ID. For approvals and questions, call our HMO desk.</p>
+          </div>
+          <div class="border-l-2 border-crimson-500 pl-5">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">HMO desk</p>
+            <p id="hmoPhones" class="mt-2 flex flex-col gap-1 font-serif text-xl"></p>
+          </div>
+        </div>
+        <ul id="hmoList" class="reveal mt-14 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 border-t border-l border-slate-200"></ul>
+        <p class="mt-8 text-sm text-slate-600">We also have a PhilHealth desk and a YAKAP Konsulta desk. See the <a href="#directory" class="text-brand-700 font-semibold underline underline-offset-4 hover:text-crimson-600">directory</a> for their numbers.</p>
+      </div>
+    </section>
+
     <!-- FAQ -->
-    <section class="py-20 lg:py-28">
-      <div class="max-w-3xl mx-auto px-4">
-        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-center reveal">Common questions</h2>
-        <div id="faq" class="mt-10 divide-y divide-slate-200 border-y border-slate-200"></div>
+    <section class="bg-cream py-24 lg:py-32">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-3 gap-12">
+        <div class="reveal">
+          <p class="text-xs font-semibold uppercase tracking-[0.25em] text-crimson-600">Patients &amp; visitors</p>
+          <h2 class="mt-4 font-serif text-4xl sm:text-5xl text-brand-900">Common questions</h2>
+        </div>
+        <div id="faq" class="lg:col-span-2 divide-y divide-slate-300 border-y border-slate-300"></div>
       </div>
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="py-20 lg:py-28 bg-slate-50">
-      <div class="max-w-7xl mx-auto px-4">
-        <div class="max-w-2xl reveal">
-          <p class="text-sm font-semibold uppercase tracking-wider text-brand-600">Contact</p>
-          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">Visit or call us</h2>
+    <section id="contact" class="py-24 lg:py-32">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="reveal">
+          <p class="text-xs font-semibold uppercase tracking-[0.25em] text-crimson-600">Contact</p>
+          <h2 class="mt-4 font-serif text-4xl sm:text-5xl text-brand-900">Visit or call us</h2>
         </div>
-        <div class="mt-10 grid md:grid-cols-3 gap-6">
-          <div class="reveal rounded-2xl bg-white p-6 border border-slate-200">
-            <h3 class="font-semibold">Address</h3>
-            <p class="mt-2 text-slate-600">J.P. Rizal Street, Lalud<br />Calapan City, Oriental Mindoro</p>
-            <a href="https://maps.app.goo.gl/BBfhacgi58TVN8ZW8" target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 transition">Get directions <i class="fi-rr-arrow-small-right leading-none flex" aria-hidden="true"></i></a>
+        <div class="mt-14 grid md:grid-cols-3 border-t border-l border-slate-200">
+          <div class="reveal border-r border-b border-slate-200 p-8">
+            <i class="fi-rr-marker text-2xl text-crimson-600 leading-none flex" aria-hidden="true"></i>
+            <h3 class="mt-5 font-serif text-2xl text-brand-900">Address</h3>
+            <p class="mt-3 text-slate-600">J.P. Rizal Street, Lalud<br />Calapan City, Oriental Mindoro</p>
+            <a href="https://maps.app.goo.gl/BBfhacgi58TVN8ZW8" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.12em] text-brand-700 border-b-2 border-crimson-500 pb-1 hover:text-crimson-600">Get directions <i class="fi-rr-arrow-small-right leading-none flex" aria-hidden="true"></i></a>
           </div>
-          <div class="reveal rounded-2xl bg-white p-6 border border-slate-200">
-            <h3 class="font-semibold">Main numbers</h3>
-            <dl class="mt-2 text-slate-600 space-y-1">
-              <div class="flex justify-between gap-4"><dt>Emergency Room</dt><dd><a href="tel:+639190979153" class="text-red-600 font-medium hover:underline">0919 097 9153</a></dd></div>
+          <div class="reveal border-r border-b border-slate-200 p-8">
+            <i class="fi-rr-phone-call text-2xl text-crimson-600 leading-none flex" aria-hidden="true"></i>
+            <h3 class="mt-5 font-serif text-2xl text-brand-900">Main numbers</h3>
+            <dl class="mt-3 text-slate-600 space-y-2">
+              <div class="flex justify-between gap-4"><dt>Emergency Room</dt><dd><a href="tel:+639190979153" class="text-crimson-600 font-semibold hover:underline">0919 097 9153</a></dd></div>
               <div class="flex justify-between gap-4"><dt>OPD Clinic 4</dt><dd><a href="tel:+639478970588" class="text-brand-700 hover:underline">0947 897 0588</a></dd></div>
               <div class="flex justify-between gap-4"><dt>Billing</dt><dd><a href="tel:+639190979155" class="text-brand-700 hover:underline">0919 097 9155</a></dd></div>
             </dl>
           </div>
-          <div class="reveal rounded-2xl bg-white p-6 border border-slate-200">
-            <h3 class="font-semibold">Opening hours</h3>
-            <p class="mt-2 text-slate-600"><span class="font-semibold text-ink">Open 24 hours</span>, every day of the week, including holidays.</p>
-            <p class="mt-2 text-sm text-slate-500">Doctors' clinic hours vary. See the <a href="#doctors" class="text-brand-700 hover:underline">schedule</a>.</p>
+          <div class="reveal border-r border-b border-slate-200 p-8">
+            <i class="fi-rr-clock text-2xl text-crimson-600 leading-none flex" aria-hidden="true"></i>
+            <h3 class="mt-5 font-serif text-2xl text-brand-900">Opening hours</h3>
+            <p class="mt-3 text-slate-600"><span class="font-semibold text-ink">Open 24 hours</span>, every day of the week, including holidays.</p>
+            <p class="mt-2 text-sm text-slate-500">Doctors' clinic hours vary. See the <a href="#doctors" class="text-brand-700 underline underline-offset-4">schedule</a>.</p>
           </div>
         </div>
 
         <!-- Directory -->
-        <div id="directory" class="reveal mt-6 rounded-2xl bg-white border border-slate-200 p-6 sm:p-8">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <h3 class="text-xl font-bold">LGMC directory</h3>
+        <div id="directory" class="reveal mt-12 bg-cream p-6 sm:p-10">
+          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.25em] text-crimson-600">Phone directory</p>
+              <h3 class="mt-3 font-serif text-3xl text-brand-900">LGMC directory</h3>
+            </div>
             <label class="sr-only" for="dirSearch">Search departments</label>
-            <input id="dirSearch" type="search" placeholder="Search department…" class="w-full sm:w-64 rounded-lg border border-slate-300 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            <div class="relative w-full sm:w-72">
+              <i class="fi-rr-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 leading-none flex" aria-hidden="true"></i>
+              <input id="dirSearch" type="search" placeholder="Search department" class="w-full border border-slate-300 bg-white pl-11 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
           </div>
-          <ul id="dirList" class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8"></ul>
+          <ul id="dirList" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10"></ul>
           <p id="noDir" class="hidden mt-6 text-slate-500">No department matches your search.</p>
         </div>
 
-        <div class="reveal mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+        <div class="reveal mt-12 overflow-hidden border border-slate-200">
           <iframe title="Map showing Luna Goco Medical Center on J.P. Rizal Street, Calapan City" src="https://maps.google.com/maps?q=Luna%20Goco%20Medical%20Center%2C%20J.P.%20Rizal%20Street%2C%20Lalud%2C%20Calapan%20City%2C%20Oriental%20Mindoro&amp;z=16&amp;output=embed"
-                  class="w-full h-80 md:h-96" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                  class="w-full h-80 md:h-[28rem] grayscale-[30%]" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="bg-ink text-slate-400 text-sm">
-    <div class="max-w-7xl mx-auto px-4 py-10 flex flex-col md:flex-row gap-4 items-center justify-between text-center md:text-left">
-      <div class="flex flex-col md:flex-row items-center gap-4">
-        <img src="images/logo.png" alt="Luna Goco Medical Center logo" width="56" height="56" class="w-14 h-14 rounded-xl bg-white p-1 object-contain" loading="lazy" />
+  <!-- Footer -->
+  <footer class="bg-brand-950 text-white/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-20 pb-10">
+      <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+        <div class="lg:col-span-1">
+          <div class="flex items-center gap-3">
+            <img src="images/logo.png" alt="Luna Goco Medical Center logo" width="56" height="56" class="w-14 h-14 rounded-full bg-white p-1 object-contain" loading="lazy" />
+            <span class="leading-tight text-white"><span class="block font-serif text-2xl">Luna Goco</span><span class="block text-[11px] uppercase tracking-[0.2em] text-white/70">Medical Center Inc.</span></span>
+          </div>
+          <p class="mt-6 text-sm leading-relaxed">Continuing the legacy of Dr. Lorman Goco in Calapan City, Oriental Mindoro.</p>
+        </div>
         <div>
-        <p class="text-white font-semibold">Luna Goco Medical Center Inc.</p>
-        <p>J.P. Rizal Street, Lalud, Calapan City, Oriental Mindoro</p>
-        <p class="mt-1">© <span id="year"></span> Luna Goco Medical Center Inc. All rights reserved.</p>
-        <p class="mt-1 text-xs text-slate-500">Icons by <a href="https://www.flaticon.com/uicons" target="_blank" rel="noopener" class="underline hover:text-white">Flaticon</a></p>
+          <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-white">Visit</h3>
+          <p class="mt-5 text-sm leading-relaxed">J.P. Rizal Street, Lalud<br />Calapan City, Oriental Mindoro</p>
+          <p class="mt-3 text-sm">Open 24 hours, every day</p>
+        </div>
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-white">Call</h3>
+          <ul class="mt-5 space-y-2 text-sm">
+            <li>Emergency <a href="tel:+639190979153" class="text-white font-semibold hover:underline">0919 097 9153</a></li>
+            <li>OPD Clinic 4 <a href="tel:+639478970588" class="text-white hover:underline">0947 897 0588</a></li>
+            <li>Billing <a href="tel:+639190979155" class="text-white hover:underline">0919 097 9155</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-white">Explore</h3>
+          <ul class="mt-5 grid grid-cols-2 gap-2 text-sm">
+            <li><a href="#about" class="hover:text-white">About</a></li>
+            <li><a href="#services" class="hover:text-white">Services</a></li>
+            <li><a href="#doctors" class="hover:text-white">Doctors</a></li>
+            <li><a href="#appointment" class="hover:text-white">Book a visit</a></li>
+            <li><a href="#hmo" class="hover:text-white">HMOs</a></li>
+            <li><a href="#directory" class="hover:text-white">Directory</a></li>
+          </ul>
         </div>
       </div>
-      <ul class="flex flex-wrap justify-center gap-6">
-        <li><a href="#services" class="hover:text-white">Services</a></li>
-        <li><a href="#doctors" class="hover:text-white">Doctors</a></li>
-        <li><a href="#hmo" class="hover:text-white">HMOs</a></li>
-        <li><a href="#directory" class="hover:text-white">Directory</a></li>
-      </ul>
+      <div class="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row gap-3 justify-between text-xs text-white/50">
+        <p>© <span id="year"></span> Luna Goco Medical Center Inc. All rights reserved.</p>
+        <p>Icons by <a href="https://www.flaticon.com/uicons" target="_blank" rel="noopener" class="underline hover:text-white">Flaticon</a></p>
+      </div>
     </div>
   </footer>
 
   <!-- Booking modal -->
-  <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="w-full max-w-lg rounded-2xl bg-white p-6 sm:p-8">
-      <h3 id="modalTitle" class="text-xl font-bold">Send your request</h3>
+  <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-brand-950/70 p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="w-full max-w-lg bg-white p-6 sm:p-8 border-t-4 border-crimson-600">
+      <h3 id="modalTitle" class="font-serif text-2xl text-brand-900">Send your request</h3>
       <p id="modalTo" class="mt-2 text-sm text-slate-600"></p>
-      <label for="modalMsg" class="mt-4 block text-sm font-medium">Your message</label>
+      <label for="modalMsg" class="label mt-5 block">Your message</label>
       <textarea id="modalMsg" rows="6" readonly class="field mt-1 text-sm bg-slate-50"></textarea>
       <div class="mt-5 grid sm:grid-cols-3 gap-3">
-        <a id="modalSms" href="#" class="rounded-lg bg-brand-600 py-2.5 font-semibold text-white hover:bg-brand-700 inline-flex items-center justify-center gap-2"><i class="fi-rr-comment-sms leading-none flex" aria-hidden="true"></i>Send SMS</a>
-        <a id="modalCall" href="#" class="rounded-lg border border-brand-600 py-2.5 font-semibold text-brand-700 hover:bg-brand-50 inline-flex items-center justify-center gap-2"><i class="fi-rr-phone-call leading-none flex" aria-hidden="true"></i>Call</a>
-        <button id="modalCopy" type="button" class="rounded-lg border border-slate-300 py-2.5 font-semibold hover:bg-slate-50 inline-flex items-center justify-center gap-2"><i class="fi-rr-copy leading-none flex" aria-hidden="true"></i>Copy text</button>
+        <a id="modalSms" href="#" class="bg-brand-900 py-3 text-sm font-semibold uppercase tracking-wider text-white hover:bg-brand-700 inline-flex items-center justify-center gap-2"><i class="fi-rr-comment-sms leading-none flex" aria-hidden="true"></i>Send SMS</a>
+        <a id="modalCall" href="#" class="border-2 border-brand-900 py-[10px] text-sm font-semibold uppercase tracking-wider text-brand-900 hover:bg-brand-50 inline-flex items-center justify-center gap-2"><i class="fi-rr-phone-call leading-none flex" aria-hidden="true"></i>Call</a>
+        <button id="modalCopy" type="button" class="border-2 border-slate-300 py-[10px] text-sm font-semibold uppercase tracking-wider hover:bg-slate-50 inline-flex items-center justify-center gap-2"><i class="fi-rr-copy leading-none flex" aria-hidden="true"></i>Copy text</button>
       </div>
-      <button id="modalClose" class="mt-4 w-full text-sm text-slate-500 hover:text-ink">Close</button>
+      <button id="modalClose" class="mt-5 w-full text-sm text-slate-500 hover:text-ink">Close</button>
     </div>
   </div>
 
-  <button id="toTop" class="fixed bottom-6 right-6 z-30 hidden w-11 h-11 rounded-full bg-brand-600 text-white shadow-lg hover:bg-brand-700" aria-label="Back to top"><i class="fi-rr-arrow-small-up text-xl leading-none flex justify-center" aria-hidden="true"></i></button>
+  <button id="toTop" class="fixed bottom-6 right-6 z-30 hidden w-12 h-12 bg-brand-900 text-white shadow-lg hover:bg-crimson-600 transition" aria-label="Back to top"><i class="fi-rr-arrow-small-up text-xl leading-none flex justify-center" aria-hidden="true"></i></button>
 
   <style type="text/tailwindcss">
-    .field { @apply w-full rounded-lg border border-slate-300 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500; }
-    .field.invalid { @apply border-red-500 ring-1 ring-red-500; }
-    .error { @apply hidden mt-1 text-xs text-red-600; }
+    .label { @apply block text-xs font-semibold uppercase tracking-[0.12em] text-slate-600; }
+    .field { @apply w-full border border-slate-300 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500; }
+    .field.invalid { @apply border-crimson-600 ring-1 ring-crimson-600; }
+    .error { @apply hidden mt-1 text-xs text-crimson-600; }
     .error.show { @apply block; }
+
+    /* Header: light text over the hero, dark once scrolled or menu open */
+    #header .hdr-text, #header .hdr-link { @apply text-white transition-colors; }
+    #header .hdr-sub { @apply text-white/75; }
+    #header .hdr-link:hover, #header .hdr-link.active { @apply text-brand-100; }
+    #header.solid #navBar { @apply bg-white border-slate-200 shadow-sm; }
+    #header.solid .hdr-text, #header.solid .hdr-link { @apply text-brand-900; }
+    #header.solid .hdr-sub { @apply text-slate-500; }
+    #header.solid .hdr-link:hover, #header.solid .hdr-link.active { @apply text-crimson-600; }
+    #header.compact #utilityBar { @apply h-0; }
+
+    .hero-in { animation: heroIn 1s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes heroIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
     .reveal { @apply opacity-0 translate-y-6 transition duration-700 ease-out; }
     .reveal.in { @apply opacity-100 translate-y-0; }
-    @media (prefers-reduced-motion: reduce) { .reveal { @apply opacity-100 translate-y-0 transition-none; } }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { @apply opacity-100 translate-y-0 transition-none; }
+      .hero-in { animation: none; }
+    }
   </style>
   <script src="script.js"></script>
 </body>
