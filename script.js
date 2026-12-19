@@ -9,6 +9,7 @@ const AIREEN = { secretary: 'Ms. Aireen', phone: '09911342924' };
 const MIMARD = { secretary: 'Sir Mimard', phone: '09501382577' };
 const EYE = { secretary: 'Ms. Cherry / Ms. Lori Mae', phone: '09989526707' };
 
+// Optional: add photo: 'images/doctors/<file>.jpg' to a doctor to show their photo on the card.
 const doctors = [
   { name: 'Dr. Nicolai Miguel Victorino', dept: 'Neurosurgery & Spine Surgery', days: [1, 2, 3], time: '1PM onwards', room: 'Clinic 1', secretary: 'Ms. Lovely', phone: '09208927641' },
   { name: 'Dr. Augelito Goco', dept: 'Orthopedic Surgery', days: [1, 2, 4, 5, 6], time: '9AM – 5PM', room: 'Wound Care Center', secretary: 'Ms. Sandy', phone: '09287697870' },
@@ -138,7 +139,12 @@ $('#servicesGrid').innerHTML = services.map(s => `
 // Doctors
 // =====================================================================
 let activeDept = 'all';
-const palette = ['bg-brand-900 text-white', 'bg-brand-100 text-brand-900', 'bg-crimson-600 text-white', 'bg-white text-brand-900 ring-1 ring-slate-300'];
+// Clinic days as short ranges, e.g. [1,2,3] -> "Mon–Wed", [2,4] -> "Tue, Thu"
+function dayRange(days) {
+  const runs = [];
+  days.forEach(d => { const r = runs[runs.length - 1]; r && d === r[1] + 1 ? r[1] = d : runs.push([d, d]); });
+  return runs.map(([a, b]) => a === b ? DAY_SHORT[a] : b === a + 1 ? `${DAY_SHORT[a]}, ${DAY_SHORT[b]}` : `${DAY_SHORT[a]}–${DAY_SHORT[b]}`).join(', ');
+}
 $('#todayName').textContent = DAY_LONG[today];
 
 function renderFilters() {
@@ -160,23 +166,35 @@ function renderDoctors() {
     (d.name.toLowerCase().includes(q) || d.dept.toLowerCase().includes(q)) &&
     (!todayOnly || (d.days && d.days.includes(today))));
   $('#doctorGrid').innerHTML = list.map(d => {
+    const i = doctors.indexOf(d);
     const inToday = d.days && d.days.includes(today);
+    const status = inToday
+      ? '<span class="w-2 h-2 rounded-full bg-green-500"></span>In clinic today'
+      : !d.days ? `<i class="fi-rr-clock leading-none flex" aria-hidden="true"></i>${d.time}` : '';
+    const photo = d.photo || 'images/doctors/no-profile.svg';
     return `
-    <article class="bg-white border-t-4 ${inToday ? 'border-crimson-600' : 'border-brand-900'} p-6 shadow-sm hover:shadow-xl transition-shadow flex flex-col">
-      <div class="flex items-start gap-4">
-        <div class="grid place-items-center w-14 h-14 shrink-0 rounded-full font-serif text-lg ${palette[doctors.indexOf(d) % palette.length]}" aria-hidden="true">${initials(d.name)}</div>
-        <div class="min-w-0">
-          <h3 class="font-serif text-xl leading-snug text-brand-900">${d.name}</h3>
-          <p class="mt-1 text-xs font-semibold uppercase tracking-[0.1em] text-crimson-600">${d.dept}</p>
+    <article class="group overflow-hidden rounded-[28px] bg-white text-ink ring-1 ring-slate-200 shadow-lg shadow-brand-900/5 hover:shadow-2xl hover:-translate-y-1 transition duration-300 flex flex-col">
+      <div class="relative aspect-[5/4] overflow-hidden bg-[#f1f3f6]">
+        <img src="${photo}" alt="${d.photo ? 'Photo of ' + d.name : ''}" class="absolute inset-0 w-full h-full object-cover ${d.photo ? 'object-top group-hover:scale-105 transition duration-500' : 'object-[50%_30%]'}" loading="lazy" />
+        ${status ? `<span class="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-brand-900 shadow">${status}</span>` : ''}
+      </div>
+      <div class="flex-1 flex flex-col p-5">
+        <h3 class="text-lg font-semibold leading-snug text-brand-950">${d.name}<i class="fi-rr-badge-check ml-1.5 inline-block align-[-3px] text-brand-500 leading-none" title="Luna Goco doctor" aria-hidden="true"></i></h3>
+        <p class="mt-1 text-sm text-slate-600 leading-relaxed">${d.dept}. Secretary: ${d.secretary}.</p>
+        <dl class="mt-4 grid grid-cols-3 gap-2 text-[13px]">
+          <div><dt class="sr-only">Clinic days</dt><dd class="font-semibold leading-tight text-brand-950">${d.days ? dayRange(d.days) : 'On call'}</dd><dd class="text-[11px] text-slate-500 mt-0.5">Days</dd></div>
+          <div><dt class="sr-only">Clinic hours</dt><dd class="font-semibold leading-tight text-brand-950">${d.days ? d.time : '—'}</dd><dd class="text-[11px] text-slate-500 mt-0.5">Hours</dd></div>
+          <div><dt class="sr-only">Room</dt><dd class="font-semibold leading-tight text-brand-950">${d.room === 'Wound Care Center' ? 'Wound Care' : d.room}</dd><dd class="text-[11px] text-slate-500 mt-0.5">${d.room === 'Wound Care Center' ? 'Center' : '3rd floor'}</dd></div>
+        </dl>
+        <div class="mt-auto pt-5 flex gap-2">
+          <button type="button" data-book="${i}" class="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-brand-950 py-3 text-sm font-semibold text-white hover:bg-brand-700 transition">
+            <i class="fi-rr-calendar leading-none flex" aria-hidden="true"></i>Book a visit
+          </button>
+          <a href="${telHref(d.phone)}" class="grid place-items-center w-12 rounded-2xl bg-brand-950 text-white hover:bg-crimson-600 transition" aria-label="Call ${d.secretary}, ${d.name}'s secretary, at ${fmtPhone(d.phone)}" title="Call ${fmtPhone(d.phone)}">
+            <i class="fi-rr-phone-call leading-none flex" aria-hidden="true"></i>
+          </a>
         </div>
       </div>
-      <dl class="mt-5 pt-5 border-t border-slate-100 space-y-2 text-sm text-slate-600 flex-1">
-        <div class="flex gap-2"><dt class="w-20 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-slate-400 pt-0.5">Schedule</dt><dd>${scheduleText(d)}${inToday ? ' <span class="ml-1 bg-crimson-600 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">Today</span>' : ''}</dd></div>
-        <div class="flex gap-2"><dt class="w-20 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-slate-400 pt-0.5">Room</dt><dd>${d.room === 'Wound Care Center' ? d.room : '3rd Floor, ' + d.room}</dd></div>
-        <div class="flex gap-2"><dt class="w-20 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-slate-400 pt-0.5">Secretary</dt><dd>${d.secretary}</dd></div>
-        <div class="flex gap-2"><dt class="w-20 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-slate-400 pt-0.5">Contact</dt><dd>${phoneLink(d.phone)}</dd></div>
-      </dl>
-      <button type="button" data-book="${doctors.indexOf(d)}" class="mt-6 w-full border-2 border-brand-900 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-brand-900 hover:bg-brand-900 hover:text-white transition">Book with this doctor</button>
     </article>`;
   }).join('');
   $('#noDoctors').classList.toggle('hidden', list.length > 0);
