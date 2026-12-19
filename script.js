@@ -24,7 +24,7 @@ const doctors = [
 const faqs = [
   { q: 'Do I need a referral to see a specialist?', a: 'Not always. Many departments accept self-referrals; some insurance plans require one. Our front desk can check for you.' },
   { q: 'What should I bring to my appointment?', a: 'A photo ID, your insurance card, a list of current medications, and any recent test results.' },
-  { q: 'What are the visiting hours?', a: 'General wards are open to visitors from 8:00 to 20:00. ICU and maternity have their own schedules; ask the nurses\' station.' },
+  { q: 'What are the visiting hours?', a: 'Visiting times differ by ward. Please ask at the front desk or the nurses\' station.' },
   { q: 'Is parking available?', a: 'Yes. Visitor parking is next to the main entrance, with free drop-off spaces at the ER.' }
 ];
 
@@ -110,11 +110,7 @@ const validators = {
   phone: v => /^[+\d][\d\s().-]{6,}$/.test(v.trim()),
   email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
   department: v => v !== '',
-  date: v => {
-    if (!v || v < $('#date').min) return false;
-    const day = new Date(v + 'T00:00').getDay();
-    return day !== 0; // closed Sundays
-  },
+  date: v => !!v && v >= $('#date').min,
   time: v => v !== ''
 };
 

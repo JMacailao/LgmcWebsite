@@ -202,7 +202,7 @@
           <div>
             <label for="date" class="block text-sm font-medium">Preferred date</label>
             <input id="date" name="date" type="date" required class="field mt-1" />
-            <p class="error" data-for="date">Pick a weekday from tomorrow on.</p>
+            <p class="error" data-for="date">Pick a date from tomorrow on.</p>
           </div>
           <div>
             <label for="time" class="block text-sm font-medium">Preferred time</label>
@@ -237,7 +237,8 @@
       <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-3 gap-6">
         <div class="reveal rounded-2xl bg-white p-6 border border-slate-200">
           <h3 class="font-semibold">Visit us</h3>
-          <p class="mt-2 text-slate-600">123 Health Avenue<br />Your City, ST 00000</p>
+          <p class="mt-2 text-slate-600">Find us on Google Maps for directions.</p>
+          <a href="https://maps.app.goo.gl/BBfhacgi58TVN8ZW8" target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 transition">Get directions →</a>
         </div>
         <div class="reveal rounded-2xl bg-white p-6 border border-slate-200">
           <h3 class="font-semibold">Call us</h3>
@@ -245,7 +246,11 @@
         </div>
         <div class="reveal rounded-2xl bg-white p-6 border border-slate-200">
           <h3 class="font-semibold">Opening hours</h3>
-          <p class="mt-2 text-slate-600">Emergency: 24/7<br />Clinics: Mon–Fri, 8:00–18:00<br />Sat: 9:00–13:00</p>
+          <p class="mt-2 text-slate-600"><span class="font-semibold text-ink">Open 24 hours</span>, every day of the week, including holidays.</p>
+        </div>
+        <div class="reveal md:col-span-3 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+          <iframe title="Map showing Luna Goco Medical Center" src="https://maps.google.com/maps?q=Luna%20Goco%20Medical%20Center&amp;z=16&amp;output=embed"
+                  class="w-full h-80 md:h-96" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
       </div>
     </section>
