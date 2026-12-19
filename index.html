@@ -5,14 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Luna Goco Medical Center | Care that puts you first</title>
   <meta name="description" content="Luna Goco Medical Center: 24/7 emergency care, specialist departments, and online appointment booking." />
+  <link rel="icon" type="image/png" href="images/logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            brand: { 50: '#eefbf8', 100: '#d5f4ec', 500: '#14a38b', 600: '#0d8673', 700: '#0c6b5d', 900: '#0b3b35' },
-            ink: '#0f1f1c'
+            brand: { 50: '#eef3fd', 100: '#dbe5fb', 500: '#2f5fd0', 600: '#1f47b0', 700: '#1a3a8f', 900: '#0f1f4d' },
+            ink: '#0e1630'
           },
           fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] }
         }
@@ -34,9 +35,7 @@
   <header id="header" class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200 transition-shadow">
     <nav class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
       <a href="#home" class="flex items-center gap-2 font-bold text-base sm:text-lg">
-        <span class="grid place-items-center w-9 h-9 rounded-lg bg-brand-600 text-white">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg>
-        </span>
+        <img src="images/logo.png" alt="" width="40" height="40" class="w-10 h-10 object-contain" />
         Luna Goco Medical Center
       </a>
       <ul class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
@@ -73,7 +72,7 @@
             Care that puts <span class="text-brand-600">you</span> first.
           </h1>
           <p class="mt-5 text-lg text-slate-600 max-w-xl">
-            Specialists across 20+ departments, an emergency room that never closes, and appointments you can book in under a minute.
+            Specialists across every major department, an emergency room that never closes, and appointments you can book in under a minute.
           </p>
           <div class="mt-8 flex flex-wrap gap-3">
             <a href="#appointment" class="rounded-lg bg-brand-600 px-6 py-3 font-semibold text-white shadow-lg shadow-brand-600/20 hover:bg-brand-700 transition">Book an appointment</a>
@@ -81,32 +80,18 @@
           </div>
         </div>
 
-        <!-- Hero card -->
+        <!-- Hero photo -->
         <div class="reveal relative">
-          <div class="rounded-3xl bg-white shadow-2xl shadow-slate-200 border border-slate-100 p-6 sm:p-8">
-            <div class="flex items-center justify-between">
-              <h2 class="font-semibold">Today at Luna Goco</h2>
-              <span id="liveClock" class="text-sm text-slate-500 tabular-nums"></span>
+          <img src="images/building-day.jpg" alt="Front of Luna Goco Medical Center with the Emergency entrance" width="586" height="341"
+               class="w-full aspect-[586/341] object-cover rounded-3xl shadow-2xl shadow-slate-300" />
+          <div class="absolute -bottom-6 left-6 right-6 sm:right-auto rounded-2xl bg-white p-4 shadow-xl border border-slate-100 flex items-center gap-3">
+            <span class="grid place-items-center w-11 h-11 rounded-xl bg-red-600 text-white shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg>
+            </span>
+            <div>
+              <p class="font-semibold">Emergency room</p>
+              <p class="text-sm text-slate-500">Open 24 hours, every day</p>
             </div>
-            <dl class="mt-6 grid grid-cols-2 gap-4">
-              <div class="rounded-2xl bg-brand-50 p-4">
-                <dt class="text-xs text-slate-500">ER wait time</dt>
-                <dd class="mt-1 text-2xl font-bold text-brand-700"><span id="erWait">12</span> min</dd>
-              </div>
-              <div class="rounded-2xl bg-sky-50 p-4">
-                <dt class="text-xs text-slate-500">Doctors on duty</dt>
-                <dd class="mt-1 text-2xl font-bold text-sky-700">48</dd>
-              </div>
-              <div class="rounded-2xl bg-amber-50 p-4">
-                <dt class="text-xs text-slate-500">Open beds</dt>
-                <dd class="mt-1 text-2xl font-bold text-amber-700">36</dd>
-              </div>
-              <div class="rounded-2xl bg-rose-50 p-4">
-                <dt class="text-xs text-slate-500">Visiting hours</dt>
-                <dd class="mt-1 text-2xl font-bold text-rose-700">8a–8p</dd>
-              </div>
-            </dl>
-            <p class="mt-4 text-xs text-slate-400">Figures shown are sample data.</p>
           </div>
         </div>
       </div>
@@ -158,9 +143,9 @@
       <div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center">
         <div class="reveal">
           <p class="text-sm font-semibold uppercase tracking-wider text-brand-100/80">About Luna Goco</p>
-          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">A community hospital with specialist depth</h2>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">Continuing the legacy of Dr. Lorman Goco</h2>
           <p class="mt-5 text-brand-100/90 leading-relaxed">
-            We started as a small clinic and grew alongside the community we serve. Today our teams treat everything from a sprained ankle to cardiac emergencies, and every patient gets a named care coordinator from admission to discharge.
+            Luna Goco Medical Center carries on the work of Dr. Lorman Goco, caring for the community he served. Today our teams treat everything from a sprained ankle to cardiac emergencies, and every patient gets a named care coordinator from admission to discharge.
           </p>
           <ul class="mt-8 space-y-4">
             <li class="flex gap-3"><span class="mt-1 grid place-items-center w-6 h-6 shrink-0 rounded-full bg-brand-500">✓</span><span>Accredited for patient safety and quality of care</span></li>
@@ -168,20 +153,15 @@
             <li class="flex gap-3"><span class="mt-1 grid place-items-center w-6 h-6 shrink-0 rounded-full bg-brand-500">✓</span><span>Most major insurance plans accepted</span></li>
           </ul>
         </div>
-        <!-- Testimonials -->
-        <div class="reveal rounded-3xl bg-white/5 border border-white/10 p-8">
-          <div id="testimonial" class="min-h-[160px] transition-opacity duration-300">
-            <p id="tQuote" class="text-xl leading-relaxed"></p>
-            <p id="tAuthor" class="mt-6 font-semibold"></p>
-            <p id="tMeta" class="text-sm text-brand-100/70"></p>
-          </div>
-          <div class="mt-6 flex items-center justify-between">
-            <div id="tDots" class="flex gap-2"></div>
-            <div class="flex gap-2">
-              <button id="tPrev" class="w-10 h-10 rounded-full border border-white/20 hover:bg-white/10" aria-label="Previous testimonial">‹</button>
-              <button id="tNext" class="w-10 h-10 rounded-full border border-white/20 hover:bg-white/10" aria-label="Next testimonial">›</button>
-            </div>
-          </div>
+        <!-- Photos -->
+        <div class="reveal grid grid-cols-5 gap-4">
+          <figure class="col-span-3">
+            <img src="images/or-nursing-training.jpg" alt="Nurses holding certificates after ophthalmic operating room training" width="638" height="428" class="w-full h-full object-cover rounded-2xl" loading="lazy" />
+          </figure>
+          <figure class="col-span-2">
+            <img src="images/building-night.jpg" alt="Luna Goco Medical Center lit in pink at night for Breast Cancer Awareness Month" width="494" height="578" class="w-full h-full object-cover rounded-2xl" loading="lazy" />
+          </figure>
+          <p class="col-span-5 text-sm text-brand-100/80">Left: our ophthalmic operating room nurses after completing specialist training. Right: the hospital lit pink for Breast Cancer Awareness Month.</p>
         </div>
       </div>
     </section>

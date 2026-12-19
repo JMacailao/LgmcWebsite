@@ -5,6 +5,7 @@ const departments = [
   { id: 'orthopedics', name: 'Orthopedics', icon: '🦴', desc: 'Bones, joints and sports injuries, from casts to joint replacement.' },
   { id: 'neurology', name: 'Neurology', icon: '🧠', desc: 'Diagnosis and treatment for the brain, spine and nervous system.' },
   { id: 'obgyn', name: 'Obstetrics & Gynecology', icon: '🤰', desc: 'Prenatal care, delivery suites and women\'s health.' },
+  { id: 'ophthalmology', name: 'Ophthalmology', icon: '👁️', desc: 'Eye exams and eye surgery, with a specially trained operating room nursing team.' },
   { id: 'emergency', name: 'Emergency', icon: '🚑', desc: '24/7 emergency room with trauma and critical care teams.' }
 ];
 
@@ -19,11 +20,6 @@ const doctors = [
   { name: 'Dr. Samuel Cruz', dept: 'emergency', role: 'Emergency Physician', years: 8 }
 ];
 
-const testimonials = [
-  { quote: 'The ER team saw my father within minutes and explained every step. We felt looked after the whole time.', author: 'Ana L.', meta: 'Emergency patient family' },
-  { quote: 'I booked online in the evening and had a call back the next morning. The pediatric ward is wonderful with kids.', author: 'Mark D.', meta: 'Parent, Pediatrics' },
-  { quote: 'After my knee surgery the physiotherapy plan was clear and the follow-ups were on time. Back to running in four months.', author: 'Rhea P.', meta: 'Orthopedics patient' }
-];
 
 const faqs = [
   { q: 'Do I need a referral to see a specialist?', a: 'Not always. Many departments accept self-referrals; some insurance plans require one. Our front desk can check for you.' },
@@ -160,32 +156,6 @@ $('#modalClose').addEventListener('click', closeModal);
 modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
-// ---------- Testimonials ----------
-let tIndex = 0, tTimer;
-$('#tDots').innerHTML = testimonials.map((_, i) =>
-  `<button data-t="${i}" class="w-2.5 h-2.5 rounded-full bg-white/30" aria-label="Show testimonial ${i + 1}"></button>`).join('');
-
-function showTestimonial(i) {
-  tIndex = (i + testimonials.length) % testimonials.length;
-  const box = $('#testimonial');
-  box.style.opacity = 0;
-  setTimeout(() => {
-    const t = testimonials[tIndex];
-    $('#tQuote').textContent = `“${t.quote}”`;
-    $('#tAuthor').textContent = t.author;
-    $('#tMeta').textContent = t.meta;
-    box.style.opacity = 1;
-  }, 200);
-  document.querySelectorAll('[data-t]').forEach((d, j) =>
-    d.className = `w-2.5 h-2.5 rounded-full ${j === tIndex ? 'bg-white' : 'bg-white/30'}`);
-  clearInterval(tTimer);
-  tTimer = setInterval(() => showTestimonial(tIndex + 1), 7000);
-}
-$('#tPrev').addEventListener('click', () => showTestimonial(tIndex - 1));
-$('#tNext').addEventListener('click', () => showTestimonial(tIndex + 1));
-$('#tDots').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) showTestimonial(+b.dataset.t); });
-showTestimonial(0);
-
 // ---------- FAQ accordion ----------
 $('#faq').innerHTML = faqs.map((f, i) => `
   <div>
@@ -257,13 +227,5 @@ const counterObserver = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.5 });
 document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
-
-// ---------- Live clock & sample ER wait ----------
-function tick() {
-  $('#liveClock').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-}
-tick();
-setInterval(tick, 30000);
-setInterval(() => { $('#erWait').textContent = 8 + Math.floor(Math.random() * 15); }, 15000);
 
 $('#year').textContent = new Date().getFullYear();
